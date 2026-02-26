@@ -1,0 +1,5 @@
+/* Register specific styling */
+.card-header h4 {
+    margin-bottom: 0;
+    font-weight: bold;
+}
