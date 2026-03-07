@@ -4,6 +4,7 @@ from flask_login import LoginManager, UserMixin, login_user, login_required, log
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 import os
+import random
 from datetime import datetime
 
 # --- Cryptography Imports ---
@@ -182,6 +183,78 @@ def register():
         
     return render_template('auth/register.html')
 
+@app.route('/forgot-password', methods=['GET', 'POST'])
+def forgot_password():
+    if current_user.is_authenticated:
+        return redirect_dashboard(current_user.role)
+        
+    if request.method == 'POST':
+        email = request.form.get('email')
+        user = User.query.filter_by(email=email).first()
+        if user:
+            # Generate a 6-digit OTP
+            otp = str(random.randint(100000, 999999))
+            session['reset_otp'] = otp
+            session['reset_email'] = email
+            
+            # TODO: In a real app, send this via email.
+            print(f">>> [DEMO] Password Reset OTP for {email}: {otp}")
+            flash('An OTP has been sent to your email address (check console for demo).', 'info')
+            
+            return redirect(url_for('reset_verify'))
+        else:
+            flash('No account found with that email address.', 'danger')
+            
+    return render_template('auth/forgot-password.html')
+
+@app.route('/reset-verify', methods=['GET', 'POST'])
+def reset_verify():
+    if current_user.is_authenticated:
+        return redirect_dashboard(current_user.role)
+        
+    if 'reset_email' not in session:
+        return redirect(url_for('forgot_password'))
+        
+    if request.method == 'POST':
+        entered_otp = request.form.get('otp')
+        if entered_otp == session.get('reset_otp'):
+            return redirect(url_for('set_new_password'))
+        else:
+            flash('Invalid OTP code. Please try again.', 'danger')
+            
+    return render_template('auth/verify-otp.html', action='reset')
+
+@app.route('/set-new-password', methods=['GET', 'POST'])
+def set_new_password():
+    if current_user.is_authenticated:
+        return redirect_dashboard(current_user.role)
+        
+    email = session.get('reset_email')
+    if not email or 'reset_otp' not in session:
+        return redirect(url_for('forgot_password'))
+        
+    if request.method == 'POST':
+        password = request.form.get('password')
+        confirm_password = request.form.get('confirm_password')
+        
+        if password != confirm_password:
+            flash('Passwords do not match.', 'danger')
+            return render_template('auth/reset-password.html')
+            
+        user = User.query.filter_by(email=email).first()
+        if user:
+            user.password = generate_password_hash(password, method='pbkdf2:sha256')
+            db.session.commit()
+            
+            # Clear session
+            session.pop('reset_otp', None)
+            session.pop('reset_email', None)
+            
+            flash('Password reset successful! You can now log in.', 'success')
+            return redirect(url_for('login'))
+            
+    return render_template('auth/reset-password.html')
+
 @app.route('/logout')
 @login_required
 def logout():
@@ -303,6 +376,30 @@ def admin_halls():
     if current_user.role != 'admin': return redirect(url_for('index'))
     halls = Hall.query.all()
     return render_template('admin/halls.html', halls=halls)
+
+@app.route('/admin/delete-hall/<int:hall_id>', methods=['POST'])
+@login_required
+def delete_hall_action(hall_id):
+    if current_user.role != 'admin': return redirect(url_for('index'))
+    hall = Hall.query.get_or_404(hall_id)
+    hall_name = hall.name
+    owner_id = hall.owner_id
+    
+    # Delete associated bookings to avoid foreign key constraints violations
+    Booking.query.filter_by(hall_id=hall_id).delete()
+    
+    db.session.delete(hall)
+    
+    # Notify Owner
+    notif = Notification(
+        user_id=owner_id,
+        message=f"Your hall '{hall_name}' has been deleted by the admin."
+    )
+    db.session.add(notif)
+    
+    db.session.commit()
+    flash(f"Hall '{hall_name}' has been deleted!", 'success')
+    return redirect(url_for('admin_halls'))
 
 @app.route('/admin/caterings')
 @login_required
