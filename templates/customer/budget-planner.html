@@ -1,0 +1,195 @@
+{% include 'shared/navbar.html' %}
+<div class="container mt-5 mb-5 pb-5">
+    <div class="text-center mb-5">
+        <h2 class="font-heading fw-bold display-5">Wedding Budget Planner</h2>
+        <p class="text-muted lead">Plan your perfect day without breaking the bank. Enter your budget to see a standard
+            breakdown.</p>
+    </div>
+
+    <div class="row g-5">
+        <div class="col-lg-5">
+            <div class="card shadow-sm border-0 rounded-4" style="background: #f9f9f7;">
+                <div class="card-body p-4 p-md-5">
+                    <h4 class="font-heading fw-bold mb-4">Input Your Details</h4>
+                    <form id="budgetForm">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-muted small text-uppercase">Total Wedding
+                                Budget</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-0 text-muted fs-5">₹</span>
+                                <input type="number" id="totalBudget"
+                                    class="form-control form-control-lg bg-white border-0" placeholder="e.g. 1000000"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-muted small text-uppercase">Number of Guests</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-0 text-muted fs-5"><i
+                                        class="fas fa-users"></i></span>
+                                <input type="number" id="guestCount"
+                                    class="form-control form-control-lg bg-white border-0" placeholder="e.g. 500"
+                                    required>
+                            </div>
+                            <small class="text-muted mt-2 d-block">Used to estimate catering per plate.</small>
+                        </div>
+                        <div class="d-grid mt-5">
+                            <button type="button" id="btnCalculate"
+                                class="btn btn-gold btn-lg fw-bold shadow-sm text-white"
+                                style="background: var(--gold); border: none;">Calculate Breakdown <i
+                                    class="fas fa-calculator ms-2"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div id="resultsContainer" style="display: none;">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="font-heading fw-bold mb-0">Calculated Breakdown</h4>
+                    <div class="text-gold fw-bold fs-4" id="displayTotalBudget">₹0</div>
+                </div>
+
+                <div class="card shadow-sm border-0 rounded-4 mb-4">
+                    <div class="card-body p-4">
+                        <!-- Progress Bars -->
+                        <div class="progress mb-4" style="height: 25px; border-radius: 15px;">
+                            <div class="progress-bar" role="progressbar" style="width: 40%; background-color: #d4af37;"
+                                title="Venue: 40%"></div>
+                            <div class="progress-bar" role="progressbar" style="width: 30%; background-color: #e6c86e;"
+                                title="Catering: 30%"></div>
+                            <div class="progress-bar" role="progressbar" style="width: 15%; background-color: #f0e6d2;"
+                                title="Decoration: 15%"></div>
+                            <div class="progress-bar" role="progressbar" style="width: 10%; background-color: #9ea7b0;"
+                                title="Photography: 10%"></div>
+                            <div class="progress-bar" role="progressbar" style="width: 5%; background-color: #e0e4e8;"
+                                title="Miscellaneous: 5%"></div>
+                        </div>
+
+                        <!-- Legend Details -->
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded-3 position-relative"
+                                    style="border-left: 4px solid #d4af37 !important;">
+                                    <div
+                                        class="text-muted small fw-bold text-uppercase mb-1 d-flex justify-content-between">
+                                        <span>Venue (40%)</span> <i class="fas fa-map-marker-alt text-gold"></i>
+                                    </div>
+                                    <div class="fs-4 fw-bold text-dark" id="valVenue">₹0</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded-3 position-relative"
+                                    style="border-left: 4px solid #e6c86e !important;">
+                                    <div
+                                        class="text-muted small fw-bold text-uppercase mb-1 d-flex justify-content-between">
+                                        <span>Catering (30%)</span> <i class="fas fa-utensils text-gold"></i>
+                                    </div>
+                                    <div class="fs-4 fw-bold text-dark" id="valCatering">₹0</div>
+                                    <div class="small text-muted mt-1" id="valPerPlate">₹0 / plate</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded-3 position-relative"
+                                    style="border-left: 4px solid #f0e6d2 !important;">
+                                    <div
+                                        class="text-muted small fw-bold text-uppercase mb-1 d-flex justify-content-between">
+                                        <span>Decoration (15%)</span> <i class="fas fa-gem text-gold"></i>
+                                    </div>
+                                    <div class="fs-4 fw-bold text-dark" id="valDecoration">₹0</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded-3 position-relative"
+                                    style="border-left: 4px solid #9ea7b0 !important;">
+                                    <div
+                                        class="text-muted small fw-bold text-uppercase mb-1 d-flex justify-content-between">
+                                        <span>Photography (10%)</span> <i class="fas fa-camera text-gold"></i>
+                                    </div>
+                                    <div class="fs-4 fw-bold text-dark" id="valPhotography">₹0</div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="p-3 border rounded-3 position-relative"
+                                    style="border-left: 4px solid #e0e4e8 !important;">
+                                    <div
+                                        class="text-muted small fw-bold text-uppercase mb-1 d-flex justify-content-between">
+                                        <span>Miscellaneous (5%)</span> <i class="fas fa-box-open text-gold"></i>
+                                    </div>
+                                    <div class="fs-4 fw-bold text-dark" id="valMisc">₹0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end">
+                    <a href="{{ url_for('view_halls') }}" class="btn btn-outline-dark px-4 py-2 fw-bold">Find Venues
+                        &rarr;</a>
+                </div>
+
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState"
+                class="h-100 d-flex flex-column align-items-center justify-content-center text-center p-5 border rounded-4 bg-light text-muted"
+                style="border-style: dashed !important;">
+                <i class="fas fa-chart-pie fs-1 mb-3 text-gold opacity-50"></i>
+                <h5>Awaiting Information</h5>
+                <p class="mb-0">Enter your budget details to see the recommended breakdown.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const btnCalculate = document.getElementById('btnCalculate');
+
+        btnCalculate.addEventListener('click', function () {
+            const totalBudget = parseFloat(document.getElementById('totalBudget').value);
+            const guestCount = parseInt(document.getElementById('guestCount').value);
+
+            if (!totalBudget || isNaN(totalBudget) || totalBudget <= 0) {
+                alert("Please enter a valid total budget.");
+                return;
+            }
+
+            if (!guestCount || isNaN(guestCount) || guestCount <= 0) {
+                alert("Please enter a valid guest count.");
+                return;
+            }
+
+            // Calculations
+            const venueAlloc = totalBudget * 0.40;
+            const cateringAlloc = totalBudget * 0.30;
+            const decorationAlloc = totalBudget * 0.15;
+            const photoAlloc = totalBudget * 0.10;
+            const miscAlloc = totalBudget * 0.05;
+
+            const formatCurrency = (amount) => {
+                return '₹' + amount.toLocaleString('en-IN', { maximumFractionDigits: 0 });
+            };
+
+            // Update UI
+            document.getElementById('displayTotalBudget').textContent = formatCurrency(totalBudget);
+            document.getElementById('valVenue').textContent = formatCurrency(venueAlloc);
+            document.getElementById('valCatering').textContent = formatCurrency(cateringAlloc);
+
+            // Per plate calculation
+            const perPlate = cateringAlloc / guestCount;
+            document.getElementById('valPerPlate').textContent = formatCurrency(perPlate) + " / guest";
+
+            document.getElementById('valDecoration').textContent = formatCurrency(decorationAlloc);
+            document.getElementById('valPhotography').textContent = formatCurrency(photoAlloc);
+            document.getElementById('valMisc').textContent = formatCurrency(miscAlloc);
+
+            // Toggle view
+            document.getElementById('emptyState').style.display = 'none';
+            document.getElementById('resultsContainer').style.display = 'block';
+        });
+    });
+</script>
+{% include 'shared/footer.html' %}
