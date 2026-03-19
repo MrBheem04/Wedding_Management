@@ -27,11 +27,103 @@ h6,
     color: var(--text-main);
 }
 
-/* Navbar */
+/* Main Header Wrapper */
+.main-header {
+    width: 100%;
+    z-index: 1050;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Upper Header: Utility Bar */
+.top-utility-bar {
+    background-color: #d6925b; /* Updated to a premium dark slate */
+    padding: 10px 40px;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.header-slogan {
+    letter-spacing: 0.3px;
+    opacity: 1;
+    font-size: 0.95rem;
+}
+
+.city-select-box {
+    background-color: white;
+    border-radius: 4px;
+    padding: 6px 15px;
+    color: #333;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    min-width: 180px;
+    justify-content: space-between;
+    text-decoration: none;
+    font-weight: 400;
+    transition: all 0.2s;
+}
+
+.city-select-box:hover {
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+.city-select-box i.fa-chevron-down {
+    font-size: 0.8rem;
+    color: #555;
+}
+
+.utility-link {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    opacity: 1;
+}
+
+.utility-link:hover {
+    color: white;
+    opacity: 0.8;
+}
+
+/* Navbar Style (Lower Header) */
 .navbar {
     background-color: var(--white);
-    padding: 15px 40px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    padding: 12px 40px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05); /* Separator from utility bar */
+}
+
+.top-location-selector .dropdown-toggle::after {
+    display: none; /* Hide default caret */
+}
+
+.top-location-selector .dropdown-menu {
+    margin-top: 10px;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+}
+
+#stateSearch {
+    border-radius: 4px;
+    font-size: 0.9rem;
+    border-color: #eee;
+}
+
+#stateList .dropdown-item {
+    font-size: 0.9rem;
+    padding: 8px 15px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+#stateList .dropdown-item:hover {
+    background-color: #f8f9fa;
+    color: #ad1457;
 }
 
 .brand-logo {
@@ -119,7 +211,7 @@ h6,
     background-color: var(--text-main);
     border-color: var(--text-main);
     color: white;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 /* Dashboard Sidebar */

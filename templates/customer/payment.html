@@ -36,7 +36,7 @@
                     </div>
 
                     <!-- Payment Form -->
-                    <form method="POST" action="{{ url_for('process_payment', booking_id=booking.id) }}">
+                    <form method="POST" action="{{ url_for('main.process_payment', booking_id=booking.id) }}">
                         <div class="mb-3">
                             <label class="form-label fw-bold">Name on Card</label>
                             <input type="text" class="form-control" placeholder="John Doe" required>
@@ -79,7 +79,7 @@
             </div>
 
             <div class="text-center mt-4">
-                <a href="{{ url_for('my_bookings') }}" class="text-muted text-decoration-none"><i
+                <a href="{{ url_for('main.my_bookings') }}" class="text-muted text-decoration-none"><i
                         class="fas fa-arrow-left me-1"></i> Cancel and return to bookings</a>
             </div>
         </div>

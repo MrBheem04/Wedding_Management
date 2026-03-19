@@ -2,8 +2,8 @@
 <div class="container mt-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2><i class="fas fa-gavel text-primary me-2"></i>Review Moderation</h2>
-        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary btn-sm">
-            <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+        <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-secondary btn-sm">
+            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
         </a>
     </div>
 
@@ -58,9 +58,9 @@
                             <td>{{ rev.created_at.strftime('%Y-%m-%d') }}</td>
                             <td>
                                 <div class="btn-group btn-group-sm">
-                                    <a href="{{ url_for('review_action', review_type='hall', review_id=rev.id, action='approve') }}"
+                                    <a href="{{ url_for('admin.review_action', review_type='hall', review_id=rev.id, action='approve') }}"
                                         class="btn btn-success">Approve</a>
-                                    <a href="{{ url_for('review_action', review_type='hall', review_id=rev.id, action='delete') }}"
+                                    <a href="{{ url_for('admin.review_action', review_type='hall', review_id=rev.id, action='delete') }}"
                                         class="btn btn-danger"
                                         onclick="return confirm('Delete this review?')">Delete</a>
                                 </div>
@@ -105,9 +105,9 @@
                             <td><small>{{ rev.comment }}</small></td>
                             <td>
                                 <div class="btn-group btn-group-sm">
-                                    <a href="{{ url_for('review_action', review_type='vendor', review_id=rev.id, action='approve') }}"
+                                    <a href="{{ url_for('admin.review_action', review_type='vendor', review_id=rev.id, action='approve') }}"
                                         class="btn btn-success">Approve</a>
-                                    <a href="{{ url_for('review_action', review_type='vendor', review_id=rev.id, action='delete') }}"
+                                    <a href="{{ url_for('admin.review_action', review_type='vendor', review_id=rev.id, action='delete') }}"
                                         class="btn btn-danger">Delete</a>
                                 </div>
                             </td>
@@ -148,9 +148,9 @@
                             <td><small>{{ rev.comment }}</small></td>
                             <td>
                                 <div class="btn-group btn-group-sm">
-                                    <a href="{{ url_for('review_action', review_type='catering', review_id=rev.id, action='approve') }}"
+                                    <a href="{{ url_for('admin.review_action', review_type='catering', review_id=rev.id, action='approve') }}"
                                         class="btn btn-success">Approve</a>
-                                    <a href="{{ url_for('review_action', review_type='catering', review_id=rev.id, action='delete') }}"
+                                    <a href="{{ url_for('admin.review_action', review_type='catering', review_id=rev.id, action='delete') }}"
                                         class="btn btn-danger">Delete</a>
                                 </div>
                             </td>
@@ -191,9 +191,9 @@
                             <td><small>{{ rev.comment }}</small></td>
                             <td>
                                 <div class="btn-group btn-group-sm">
-                                    <a href="{{ url_for('review_action', review_type='decoration', review_id=rev.id, action='approve') }}"
+                                    <a href="{{ url_for('admin.review_action', review_type='decoration', review_id=rev.id, action='approve') }}"
                                         class="btn btn-success">Approve</a>
-                                    <a href="{{ url_for('review_action', review_type='decoration', review_id=rev.id, action='delete') }}"
+                                    <a href="{{ url_for('admin.review_action', review_type='decoration', review_id=rev.id, action='delete') }}"
                                         class="btn btn-danger">Delete</a>
                                 </div>
                             </td>

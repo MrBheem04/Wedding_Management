@@ -9,14 +9,14 @@
 
     <!-- Category Filters -->
     <div class="d-flex flex-wrap justify-content-center gap-2 mb-5">
-        <a href="{{ url_for('view_vendors') }}"
+        <a href="{{ url_for('main.view_vendors') }}"
             class="btn btn-outline-dark rounded-pill px-4 {% if not selected_category %}active{% endif %}">All
             Vendors</a>
-        <a href="{{ url_for('view_vendors', category='Photography') }}"
+        <a href="{{ url_for('main.view_vendors', category='Photography') }}"
             class="btn btn-outline-dark rounded-pill px-4 {% if selected_category == 'Photography' %}active{% endif %}">Photography</a>
-        <a href="{{ url_for('view_vendors', category='DJ') }}"
+        <a href="{{ url_for('main.view_vendors', category='DJ') }}"
             class="btn btn-outline-dark rounded-pill px-4 {% if selected_category == 'DJ' %}active{% endif %}">DJs</a>
-        <a href="{{ url_for('view_vendors', category='Makeup') }}"
+        <a href="{{ url_for('main.view_vendors', category='Makeup') }}"
             class="btn btn-outline-dark rounded-pill px-4 {% if selected_category == 'Makeup' %}active{% endif %}">Makeup
             Artists</a>
     </div>
@@ -36,7 +36,7 @@
                     <span
                         class="position-absolute bottom-0 start-0 m-3 badge bg-gold text-white shadow-sm rounded-pill px-3 py-2"
                         style="background: var(--gold);">
-                        {{ vendor.category }}
+                        Type: {{ vendor.category }}
                     </span>
                 </div>
                 <div class="card-body p-4">
@@ -50,7 +50,7 @@
                             <span class="fw-bold text-primary fs-5">₹{{ '{:,.0f}'.format(vendor.price) }}</span>
                             <small class="text-muted">starting</small>
                         </div>
-                        <a href="{{ url_for('vendor_details', vendor_id=vendor.id) }}"
+                        <a href="{{ url_for('main.vendor_details', vendor_id=vendor.id) }}"
                             class="btn btn-outline-gold rounded-pill btn-sm px-3 fw-bold">View Profile</a>
                     </div>
                 </div>

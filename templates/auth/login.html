@@ -10,7 +10,7 @@
                 <h3 class="font-heading mb-4">Welcome Back</h3>
                 <p class="text-muted mb-4">Sign in to Smart Wedding to manage your events and bookings.</p>
 
-                <form id="loginForm" method="POST" action="{{ url_for('login') }}" class="text-start">
+                <form id="loginForm" method="POST" action="{{ url_for('auth.login') }}" class="text-start">
                     <!-- Hidden field to store the RSA public key passed from the backend -->
                     <input type="hidden" id="publicKey" value="{{ public_key }}">
 
@@ -38,13 +38,13 @@
                             <input type="checkbox" class="form-check-input" id="remember" name="remember" checked>
                             <label class="form-check-label text-muted small" for="remember">Remember me</label>
                         </div>
-                        <a href="{{ url_for('forgot_password') }}" class="text-decoration-none small fw-bold"
+                        <a href="{{ url_for('auth.forgot_password') }}" class="text-decoration-none small fw-bold"
                             style="color: var(--primary-color);">Forgot Password?</a>
                     </div>
                     <button type="submit" class="btn-book-now w-100 py-3 mb-3">Login Securely</button>
                 </form>
                 <div class="text-center mt-3 pt-3 border-top">
-                    <p class="text-muted mb-0">Don't have an account? <br><br><a href="{{ url_for('register') }}"
+                    <p class="text-muted mb-0">Don't have an account? <br><br><a href="{{ url_for('auth.register') }}"
                             class="btn-sign-in w-100 d-inline-block" style="text-decoration: none;">Create an
                             Account</a></p>
                 </div>
@@ -64,8 +64,8 @@
         const plaintextPassword = document.getElementById('passwordInput').value;
         const publicKey = document.getElementById('publicKey').value;
 
-        // Ensure we have a public key before attempting encryption
-        if (publicKey) {
+        // Ensure we have a valid public key before attempting encryption
+        if (publicKey && publicKey !== 'None' && publicKey !== 'undefined' && publicKey.trim() !== '') {
             // Instantiate JSEncrypt and set the public key
             const encryptor = new JSEncrypt();
             encryptor.setPublicKey(publicKey);

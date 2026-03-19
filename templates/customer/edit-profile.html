@@ -12,7 +12,7 @@
                             class="rounded-circle" width="120" height="120" style="object-fit: cover;"
                             onerror="this.src='{{ url_for('static', filename='images/default.png') }}'">
                     </div>
-                    <form method="POST" action="{{ url_for('edit_profile') }}" enctype="multipart/form-data">
+                    <form method="POST" action="{{ url_for('main.edit_profile') }}" enctype="multipart/form-data">
                         <div class="mb-3">
                             <label class="form-label">Full Name</label>
                             <input type="text" name="name" class="form-control" value="{{ current_user.name }}"
@@ -31,7 +31,7 @@
                 </div>
             </div>
             <div class="mt-3 text-center">
-                <a href="{{ url_for('customer_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+                <a href="{{ url_for('main.customer_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
             </div>
         </div>
     </div>

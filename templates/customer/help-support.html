@@ -14,8 +14,14 @@
 
                 <ul class="sidebar-menu text-start">
                     <li>
-                        <a href="{{ url_for('customer_dashboard') }}">
+                    <li>
+                        <a href="{{ url_for('main.customer_dashboard') }}">
                             <i class="far fa-calendar-alt"></i> My Bookings
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('main.my_events') }}">
+                            <i class="fas fa-glass-cheers"></i> My Events
                         </a>
                     </li>
                     <li>
@@ -24,19 +30,19 @@
                         </a>
                     </li>
                     <li>
-                        <a href="{{ url_for('edit_profile') }}"
+                        <a href="#"
                             onmouseover="this.style.color='#d4af37'; this.style.backgroundColor='#fdfdfd';"
                             onmouseout="this.style.color=''; this.style.backgroundColor='';">
                             <i class="fas fa-cog"></i> Settings
                         </a>
                     </li>
                     <li>
-                        <a href="{{ url_for('support_page') }}" class="active">
+                        <a href="#" class="active">
                             <i class="far fa-question-circle"></i> Help & Support
                         </a>
                     </li>
                     <li class="mt-4 pt-3 border-top">
-                        <a href="{{ url_for('logout') }}" class="text-danger">
+                        <a href="{{ url_for('auth.logout') }}" class="text-danger">
                             <i class="fas fa-sign-out-alt"></i> Sign Out
                         </a>
                     </li>

@@ -2,9 +2,9 @@
 <div class="container mt-5 mb-5">
     <nav aria-label="breadcrumb" class="mb-4">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ url_for('view_vendors') }}"
+            <li class="breadcrumb-item"><a href="{{ url_for('main.view_vendors') }}"
                     class="text-decoration-none text-muted">Marketplace</a></li>
-            <li class="breadcrumb-item"><a href="{{ url_for('view_vendors', category=vendor.category) }}"
+            <li class="breadcrumb-item"><a href="{{ url_for('main.view_vendors', category=vendor.category) }}"
                     class="text-decoration-none text-muted">{{ vendor.category }}</a></li>
             <li class="breadcrumb-item active" aria-current="page">{{ vendor.name }}</li>
         </ol>
@@ -16,7 +16,8 @@
             <div class="mb-5">
                 <h1 class="font-heading mb-2">{{ vendor.name }}</h1>
                 <div class="d-flex align-items-center gap-3 mb-4">
-                    <span class="badge bg-gold text-white rounded-pill px-3 py-2" style="background: var(--gold);">{{
+                    <span class="badge bg-gold text-white rounded-pill px-3 py-2" style="background: var(--gold);">Type:
+                        {{
                         vendor.category }}</span>
                     <div class="text-muted small">
                         <i class="fas fa-star text-warning"></i>
@@ -64,7 +65,7 @@
                 {% if current_user.is_authenticated %}
                 <div class="collapse mb-5" id="reviewForm">
                     <div class="card card-body border-0 bg-light rounded-4 p-4 shadow-sm">
-                        <form action="{{ url_for('submit_review', entity_type='vendor', entity_id=vendor.id) }}"
+                        <form action="{{ url_for('main.submit_review', entity_type='vendor', entity_id=vendor.id) }}"
                             method="POST">
                             <div class="mb-3">
                                 <label class="form-label small fw-bold">Your Rating</label>
@@ -126,7 +127,7 @@
 
                 <hr class="mb-4 opacity-10">
 
-                <form action="{{ url_for('book_vendor', vendor_id=vendor.id) }}" method="POST">
+                <form action="{{ url_for('main.book_vendor', vendor_id=vendor.id) }}" method="POST">
                     <div class="mb-4">
                         <label class="form-label fw-bold text-dark small">Check Availability</label>
                         <input type="date" name="booking_date"
@@ -143,6 +144,41 @@
                     <p class="text-center text-muted small mt-3 mb-0">Check-in with vendor via support for custom needs.
                     </p>
                 </form>
+            </div>
+
+            <!-- Contact Vendor Card -->
+            <div class="card border-0 shadow-sm rounded-4 p-4 mt-4"
+                style="background: #f9f9f7; border: 1px solid #eee !important;">
+                <h5 class="fw-bold mb-3">Contact {{ vendor.name }}</h5>
+                <div class="d-flex align-items-center mb-3">
+                    <div class="rounded-circle bg-white d-flex align-items-center justify-content-center border me-3"
+                        style="width: 45px; height: 45px;">
+                        <i class="fas fa-phone-alt text-gold"></i>
+                    </div>
+                    <div>
+                        <div class="small text-muted">Phone Number</div>
+                        <div class="fw-bold">{{ vendor.contact_number or '+91 91234 56789' }}</div>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center mb-4">
+                    <div class="rounded-circle bg-white d-flex align-items-center justify-content-center border me-3"
+                        style="width: 45px; height: 45px;">
+                        <i class="fas fa-envelope text-gold"></i>
+                    </div>
+                    <div>
+                        <div class="small text-muted">Email Address</div>
+                        <div class="fw-bold text-truncate" style="max-width: 180px;">{{ vendor.email or
+                            'contact@vendor.com' }}</div>
+                    </div>
+                </div>
+                <div class="d-grid gap-2">
+                    <a href="tel:{{ vendor.contact_number }}" class="btn btn-outline-dark rounded-pill fw-bold">
+                        <i class="fas fa-phone-alt me-2"></i> Call Now
+                    </a>
+                    <a href="mailto:{{ vendor.email }}" class="btn btn-outline-dark rounded-pill fw-bold">
+                        <i class="fas fa-envelope me-2"></i> Send Email
+                    </a>
+                </div>
             </div>
         </div>
     </div>

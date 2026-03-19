@@ -11,7 +11,7 @@
                 <p class="text-muted mb-4">Please enter the 6-digit OTP code sent to your email address to continue.</p>
 
                 <form method="POST"
-                    action="{% if action == 'reset' %}{{ url_for('reset_verify') }}{% else %}{{ url_for('verify_otp') }}{% endif %}"
+                    action="{% if action == 'reset' %}{{ url_for('auth.reset_verify') }}{% else %}{{ url_for('auth.verify_otp') }}{% endif %}"
                     class="text-start">
                     <div class="mb-4">
                         <label class="form-label text-muted fw-bold small">6-Digit Code</label>

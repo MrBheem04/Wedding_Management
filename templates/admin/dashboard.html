@@ -20,7 +20,7 @@
                     <h6 class="text-uppercase text-white-50 mb-1 fw-bold" style="letter-spacing: 1px;">Total Customers
                     </h6>
                     <h2 class="mb-3 fw-bold">{{ stats.customers }}</h2>
-                    <a href="{{ url_for('manage_customers') }}"
+                    <a href="{{ url_for('admin.manage_customers') }}"
                         class="btn btn-light btn-sm rounded-pill px-3 w-100 fw-bold">View <i
                             class="fas fa-arrow-right ms-1"></i></a>
                 </div>
@@ -37,7 +37,7 @@
                     </div>
                     <h6 class="text-uppercase text-white-50 mb-1 fw-bold" style="letter-spacing: 1px;">Total Owners</h6>
                     <h2 class="mb-3 fw-bold">{{ stats.owners }}</h2>
-                    <a href="{{ url_for('manage_hall_owners') }}"
+                    <a href="{{ url_for('admin.manage_hall_owners') }}"
                         class="btn btn-light btn-sm rounded-pill px-3 w-100 fw-bold text-info">View <i
                             class="fas fa-arrow-right ms-1"></i></a>
                 </div>
@@ -54,7 +54,7 @@
                     </div>
                     <h6 class="text-uppercase text-white-50 mb-1 fw-bold" style="letter-spacing: 1px;">Total Halls</h6>
                     <h2 class="mb-3 fw-bold">{{ stats.halls }}</h2>
-                    <a href="{{ url_for('approve_halls') }}"
+                    <a href="{{ url_for('admin.approve_halls') }}"
                         class="btn btn-light btn-sm rounded-pill px-3 w-100 fw-bold text-success">Manage <i
                             class="fas fa-arrow-right ms-1"></i></a>
                 </div>
@@ -128,25 +128,28 @@
     <div class="mb-5">
         <h4 class="font-heading mb-3">Quick Actions</h4>
         <div class="d-flex flex-wrap gap-3">
-            <a href="{{ url_for('approve_halls') }}" class="quick-action-btn">
+            <a href="{{ url_for('admin.approve_halls') }}" class="quick-action-btn">
                 <i class="fa-solid fa-building-circle-check"></i> Approve Halls
             </a>
-            <a href="{{ url_for('manage_customers') }}" class="quick-action-btn">
+            <a href="{{ url_for('admin.manage_customers') }}" class="quick-action-btn">
                 <i class="fa-solid fa-users"></i> Manage Customers
             </a>
-            <a href="{{ url_for('manage_hall_owners') }}" class="quick-action-btn">
+            <a href="{{ url_for('admin.manage_hall_owners') }}" class="quick-action-btn">
                 <i class="fa-solid fa-user-tie"></i> Manage Owners
             </a>
-            <a href="{{ url_for('admin_halls') }}" class="quick-action-btn">
+            <a href="{{ url_for('admin.approve_halls') }}" class="quick-action-btn">
                 <i class="fa-solid fa-city"></i> All Halls
             </a>
-            <a href="{{ url_for('admin_caterings') }}" class="quick-action-btn">
+            <a href="{{ url_for('admin.manage_vendors') }}" class="quick-action-btn">
+                <i class="fa-solid fa-store"></i> All Vendors
+            </a>
+            <a href="#" class="quick-action-btn">
                 <i class="fa-solid fa-utensils"></i> All Caterings
             </a>
-            <a href="{{ url_for('admin_decorations') }}" class="quick-action-btn">
+            <a href="#" class="quick-action-btn">
                 <i class="fa-solid fa-wand-magic-sparkles"></i> All Decorations
             </a>
-            <a href="{{ url_for('moderate_reviews') }}" class="quick-action-btn">
+            <a href="{{ url_for('admin.moderate_reviews') }}" class="quick-action-btn">
                 <i class="fa-solid fa-gavel"></i> Moderate Reviews
             </a>
         </div>
@@ -192,7 +195,7 @@
             <div class="card shadow-sm border-0 h-100">
                 <div class="card-header bg-white border-bottom p-4 d-flex justify-content-between align-items-center">
                     <h5 class="mb-0 font-heading">Recent Customers</h5>
-                    <a href="{{ url_for('manage_customers') }}"
+                    <a href="{{ url_for('admin.manage_customers') }}"
                         class="btn btn-sm btn-outline-primary rounded-pill px-3">View All</a>
                 </div>
                 <div class="table-responsive">
@@ -238,7 +241,7 @@
             <div class="card shadow-sm border-0 h-100">
                 <div class="card-header bg-white border-bottom p-4 d-flex justify-content-between align-items-center">
                     <h5 class="mb-0 font-heading">Recent Owners</h5>
-                    <a href="{{ url_for('manage_hall_owners') }}"
+                    <a href="{{ url_for('admin.manage_hall_owners') }}"
                         class="btn btn-sm btn-outline-primary rounded-pill px-3">View All</a>
                 </div>
                 <div class="table-responsive">

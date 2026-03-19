@@ -14,29 +14,35 @@
 
                 <ul class="sidebar-menu text-start">
                     <li>
-                        <a href="{{ url_for('customer_dashboard') }}" class="active">
+                    <li>
+                        <a href="{{ url_for('main.customer_dashboard') }}" class="active">
                             <i class="far fa-calendar-alt"></i> My Bookings
                         </a>
                     </li>
                     <li>
-                        <a href="{{ url_for('view_notifications') }}">
+                        <a href="{{ url_for('main.my_events') }}">
+                            <i class="fas fa-glass-cheers"></i> My Events
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('main.view_notifications') }}">
                             <i class="far fa-bell"></i> Notifications
                         </a>
                     </li>
                     <li>
-                        <a href="{{ url_for('edit_profile') }}"
+                        <a href="{{ url_for('main.edit_profile') }}"
                             onmouseover="this.style.color='#d4af37'; this.style.backgroundColor='#fdfdfd';"
                             onmouseout="this.style.color=''; this.style.backgroundColor='';">
                             <i class="fas fa-cog"></i> Settings
                         </a>
                     </li>
                     <li>
-                        <a href="{{ url_for('support_page') }}">
+                        <a href="{{ url_for('main.help_support') }}">
                             <i class="far fa-question-circle"></i> Help & Support
                         </a>
                     </li>
                     <li class="mt-4 pt-3 border-top">
-                        <a href="{{ url_for('logout') }}" class="text-danger">
+                        <a href="{{ url_for('auth.logout') }}" class="text-danger">
                             <i class="fas fa-sign-out-alt"></i> Sign Out
                         </a>
                     </li>
@@ -108,7 +114,7 @@
                                 {{ booking.status }}
                             </div>
 
-                            <h3 class="booking-title">{{ current_user.name.split(' ')[0] }}-Patel Wedding</h3>
+                            <h3 class="booking-title">{{ current_user.name.split(' ')[0] }}'s Wedding</h3>
                             <div class="booking-subtitle">{{ booking.hall.name }}</div>
 
                             <div class="booking-meta">
@@ -140,13 +146,13 @@
                                 </div>
                                 <div class="d-flex gap-2">
                                     {% if booking.status == 'Pending' %}
-                                    <a href="{{ url_for('payment_page', booking_id=booking.id) }}"
+                                    <a href="{{ url_for('main.booking_details', booking_id=booking.id) }}"
                                         class="btn btn-primary" style="background: var(--gold); border: none;"><i
                                             class="fas fa-credit-card me-2"></i> Pay Now</a>
                                     {% else %}
                                     <a href="#" class="btn btn-invoice"><i class="fas fa-download me-2"></i> Invoice</a>
                                     {% endif %}
-                                    <a href="{{ url_for('booking_details', booking_id=booking.id) }}"
+                                    <a href="{{ url_for('main.booking_details', booking_id=booking.id) }}"
                                         class="btn btn-view-details">View Details &rarr;</a>
                                 </div>
                             </div>
@@ -154,7 +160,7 @@
                     </div>
                     {% else %}
                     <div class="text-center py-5">
-                        <p class="text-muted">No upcoming bookings. <a href="{{ url_for('view_halls') }}">Book a hall
+                        <p class="text-muted">No upcoming bookings. <a href="{{ url_for('main.view_halls') }}">Book a hall
                                 now!</a></p>
                     </div>
                     {% endfor %}
@@ -176,7 +182,7 @@
                                 {{ booking.status }}
                             </div>
 
-                            <h3 class="booking-title">{{ current_user.name.split(' ')[0] }}-Patel Wedding</h3>
+                            <h3 class="booking-title">{{ current_user.name.split(' ')[0] }}'s Wedding</h3>
                             <div class="booking-subtitle">{{ booking.hall.name }}</div>
 
                             <div class="booking-meta">
@@ -207,7 +213,7 @@
                                     <div class="total-amount-value">₹{{ '{:,.0f}'.format(total) }}</div>
                                 </div>
                                 <div class="d-flex gap-2">
-                                    <a href="{{ url_for('booking_details', booking_id=booking.id) }}"
+                                    <a href="{{ url_for('main.booking_details', booking_id=booking.id) }}"
                                         class="btn btn-view-details text-muted" style="background: #f8f9fa;">View
                                         Details &rarr;</a>
                                 </div>
@@ -237,7 +243,7 @@
                                 {{ booking.status }}
                             </div>
 
-                            <h3 class="booking-title text-muted">{{ current_user.name.split(' ')[0] }}-Patel Wedding
+                            <h3 class="booking-title text-muted">{{ current_user.name.split(' ')[0] }}'s Wedding
                             </h3>
                             <div class="booking-subtitle">{{ booking.hall.name }}</div>
 
@@ -259,7 +265,7 @@
                                     <div class="total-amount-value text-muted">₹{{ '{:,.0f}'.format(total) }}</div>
                                 </div>
                                 <div class="d-flex gap-2">
-                                    <a href="{{ url_for('booking_details', booking_id=booking.id) }}"
+                                    <a href="{{ url_for('main.booking_details', booking_id=booking.id) }}"
                                         class="btn btn-view-details text-muted" style="background: #f8f9fa;">View
                                         Details &rarr;</a>
                                 </div>

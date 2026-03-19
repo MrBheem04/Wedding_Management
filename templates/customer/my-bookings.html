@@ -84,10 +84,10 @@
                                     </span>
                                 </td>
                                 <td class="text-end pe-4">
-                                    <a href="{{ url_for('booking_details', booking_id=booking.id) }}"
+                                    <a href="{{ url_for('main.booking_details', booking_id=booking.id) }}"
                                         class="btn btn-light btn-sm rounded-3 shadow-sm me-2">View</a>
                                     {% if booking.status != 'Cancelled' %}
-                                    <form action="{{ url_for('cancel_booking', booking_id=booking.id) }}" method="POST"
+                                    <form action="{{ url_for('main.cancel_booking', booking_id=booking.id) }}" method="POST"
                                         class="d-inline">
                                         <button type="submit" class="btn btn-outline-danger btn-sm rounded-3"
                                             onclick="return confirm('Cancel this booking?');">Cancel</button>
@@ -141,7 +141,7 @@
                                     </span>
                                 </td>
                                 <td class="text-end pe-4">
-                                    <a href="{{ url_for('booking_details', booking_id=booking.id) }}"
+                                    <a href="{{ url_for('main.booking_details', booking_id=booking.id) }}"
                                         class="btn btn-light btn-sm rounded-3">Details</a>
                                 </td>
                             </tr>

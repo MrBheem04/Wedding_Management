@@ -14,7 +14,7 @@
             Make your special day truly unforgettable.</p>
 
         <div class="d-flex flex-wrap gap-3">
-            <a href="{{ url_for('login') }}" class="btn-book-now btn-lg px-5 py-3 shadow text-decoration-none"
+            <a href="{{ url_for('auth.login') }}" class="btn-book-now btn-lg px-5 py-3 shadow text-decoration-none"
                 style="border-radius: 12px;">Start Planning</a>
             <a href="#" class="btn-outline-light-custom btn-lg px-5 py-3 text-decoration-none"
                 style="border-radius: 12px;">How It Works</a>
@@ -25,7 +25,7 @@
     <div class="search-card-wrapper w-100">
         <div class="container position-relative">
             <div class="search-card shadow-lg mx-auto">
-                <form action="{{ url_for('view_halls') }}" method="GET" class="search-form-grid m-0">
+                <form action="{{ url_for('main.view_halls') }}" method="GET" class="search-form-grid m-0">
                     <div class="search-input-group flex-grow-1">
                         <i class="fas fa-map-marker-alt" style="color: #777;"></i>
                         <input type="text" name="city" class="form-control-custom w-100" placeholder="Enter your city">
@@ -129,7 +129,7 @@
                     <h3 class="font-heading h4 fw-bold mb-3">Function Halls</h3>
                     <p class="text-muted small mb-4">Find the perfect venue for your dream wedding with our curated
                         selection of banquet halls</p>
-                    <a href="{{ url_for('view_halls') }}" class="text-gold text-decoration-none fw-500">Explore Options
+                    <a href="{{ url_for('main.view_halls') }}" class="text-gold text-decoration-none fw-500">Explore Options
                         <i class="fas fa-chevron-right ms-2 small"></i></a>
                 </div>
             </div>
@@ -146,7 +146,7 @@
                     <h3 class="font-heading h4 fw-bold mb-3">Catering Services</h3>
                     <p class="text-muted small mb-4">Delicious cuisine for every palate - from traditional Indian to
                         continental delights</p>
-                    <a href="{{ url_for('generic_catering') }}" class="text-gold text-decoration-none fw-500">Explore
+                    <a href="{{ url_for('main.generic_catering') }}" class="text-gold text-decoration-none fw-500">Explore
                         Options <i class="fas fa-chevron-right ms-2 small"></i></a>
                 </div>
             </div>
@@ -155,14 +155,15 @@
         <div class="col-md-4">
             <div class="service-card-new shadow-sm">
                 <div class="service-img-wrapper">
-                    <img src="https://res.cloudinary.com/djjbplhl2/image/upload/v1769428016/decoration_gwnqq1.jpg" alt="Decoration">
+                    <img src="https://res.cloudinary.com/djjbplhl2/image/upload/v1769428016/decoration_gwnqq1.jpg"
+                        alt="Decoration">
                     <div class="service-icon-badge"><i class="fas fa-magic"></i></div>
                 </div>
                 <div class="service-card-content p-4">
                     <h3 class="font-heading h4 fw-bold mb-3">Decoration</h3>
                     <p class="text-muted small mb-4">Transform your venue with stunning floral arrangements and thematic
                         decorations</p>
-                    <a href="{{ url_for('generic_decoration') }}" class="text-gold text-decoration-none fw-500">Explore
+                    <a href="{{ url_for('main.generic_decoration') }}" class="text-gold text-decoration-none fw-500">Explore
                         Options <i class="fas fa-chevron-right ms-2 small"></i></a>
                 </div>
             </div>
@@ -179,7 +180,8 @@
                     <h3 class="font-heading h4 fw-bold mb-3">Photography</h3>
                     <p class="text-muted small mb-4">Capture every precious moment with our professional photography and
                         videography services</p>
-                    <a href="#" class="text-gold text-decoration-none fw-500">Explore Options <i
+                    <a href="{{ url_for('main.view_vendors', category='Photography') }}"
+                        class="text-gold text-decoration-none fw-500">Explore Options <i
                             class="fas fa-chevron-right ms-2 small"></i></a>
                 </div>
             </div>
@@ -195,7 +197,8 @@
                     <h3 class="font-heading h4 fw-bold mb-3">Music & DJ</h3>
                     <p class="text-muted small mb-4">Set the perfect mood with live bands, DJs, and traditional
                         musicians for your celebrations</p>
-                    <a href="#" class="text-gold text-decoration-none fw-500">Explore Options <i
+                    <a href="{{ url_for('main.view_vendors', category='DJ') }}"
+                        class="text-gold text-decoration-none fw-500">Explore Options <i
                             class="fas fa-chevron-right ms-2 small"></i></a>
                 </div>
             </div>
@@ -204,18 +207,62 @@
         <div class="col-md-4">
             <div class="service-card-new shadow-sm">
                 <div class="service-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1582095133179-bfd08e2fc6b3"
-                        alt="Makeup Artists">
+                    <img src="https://images.unsplash.com/photo-1582095133179-bfd08e2fc6b3" alt="Makeup Artists">
                     <div class="service-icon-badge"><i class="fas fa-magic"></i></div> <!-- Or sparkle icon -->
                 </div>
                 <div class="service-card-content p-4">
                     <h3 class="font-heading h4 fw-bold mb-3">Makeup Artists</h3>
                     <p class="text-muted small mb-4">Look your absolute best with top bridal makeup artists and styling
                         professionals</p>
-                    <a href="#" class="text-gold text-decoration-none fw-500">Explore Options <i
+                    <a href="{{ url_for('main.view_vendors', category='Makeup') }}"
+                        class="text-gold text-decoration-none fw-500">Explore Options <i
                             class="fas fa-chevron-right ms-2 small"></i></a>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Multi-Event Management Section -->
+    <div class="text-center section-heading-wrapper mb-5 mt-5">
+        <span class="text-gold text-uppercase fw-bold small tracking-wider">New Feature</span>
+        <h2 class="font-heading display-5 fw-bold mt-2" style="color: #333;">Manage Multiple <span
+                class="text-gold">Events</span></h2>
+        <p class="text-muted mx-auto mt-3" style="max-width: 600px; font-size: 1.1rem;">From Engagement to Reception, plan and track all your wedding ceremonies seamlessly in one place.</p>
+    </div>
+    
+    <div class="row align-items-center mb-5 pb-5">
+        <div class="col-lg-6 mb-4 mb-lg-0 position-relative">
+            <div class="position-absolute bg-gold rounded-circle opacity-25 blur-3xl" style="width: 300px; height: 300px; top: -50px; left: -50px; z-index: -1;"></div>
+            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800&q=80" alt="Multiple Events" class="img-fluid shadow-lg w-100" style="border-radius: 20px; border: 8px solid white;">
+        </div>
+        <div class="col-lg-6 ps-lg-5">
+            <h3 class="font-heading fw-bold mb-4">Complete Wedding Journey Tracker</h3>
+            <ul class="list-unstyled">
+                <li class="mb-4 d-flex align-items-start">
+                    <div class="bg-white rounded-circle p-3 me-3 shadow-sm border" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;"><i class="far fa-gem text-info fs-5"></i></div>
+                    <div>
+                        <strong class="d-block mb-1 fs-5">Engagement</strong>
+                        <span class="text-muted small">Ring ceremony and official family announcements.</span>
+                    </div>
+                </li>
+                <li class="mb-4 d-flex align-items-start">
+                    <div class="bg-white rounded-circle p-3 me-3 shadow-sm border" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;"><i class="fas fa-spa text-success fs-5"></i></div>
+                    <div>
+                        <strong class="d-block mb-1 fs-5">Mehendi & Haldi</strong>
+                        <span class="text-muted small">Vibrant pre-wedding celebrations with music and henna.</span>
+                    </div>
+                </li>
+                <li class="mb-4 d-flex align-items-start">
+                    <div class="bg-white rounded-circle p-3 me-3 shadow-sm border" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;"><i class="fas fa-ring text-gold fs-5"></i></div>
+                    <div>
+                        <strong class="d-block mb-1 fs-5">Main Wedding</strong>
+                        <span class="text-muted small">The big day with all traditional rituals and vows.</span>
+                    </div>
+                </li>
+            </ul>
+            <a href="{{ url_for('main.my_events') }}" class="btn mt-3 px-4 py-3 text-white fw-bold shadow-sm" style="background-color: var(--gold); border-radius: 12px;">
+                <i class="fas fa-glass-cheers me-2"></i> Manage My Events
+            </a>
         </div>
     </div>
 
@@ -226,7 +273,7 @@
             <h2 class="font-heading fw-bold mb-3" style="font-size: 2.5rem;">Ready to Plan Your Dream Wedding?</h2>
             <p class="mb-4 lead mx-auto" style="max-width: 650px; font-weight: 300;">Join thousands of happy couples who
                 planned their perfect wedding with Smart Wedding Planner</p>
-            <a href="{{ url_for('register') }}" class="btn btn-lg fw-bold mt-2"
+            <a href="{{ url_for('auth.register') }}" class="btn btn-lg fw-bold mt-2"
                 style="background-color: var(--gold); color: white; padding: 12px 35px; border-radius: 12px; font-size: 1.1rem; border: none; transition: transform 0.3s ease;">Get
                 Started Free</a>
         </div>

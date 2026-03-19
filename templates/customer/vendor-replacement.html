@@ -1,0 +1,132 @@
+{% include 'shared/navbar.html' %}
+
+<div class="container mt-5 mb-5">
+    <div class="text-center mb-5">
+        <h2 class="font-heading">Emergency Vendor Replacement</h2>
+        <p class="text-muted">We've found the best alternatives to ensure your event stays on track.</p>
+    </div>
+
+    <div class="row">
+        <!-- Target Vendor Context -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 rounded-4 mb-4"
+                style="background: #fff5f5; border-left: 5px solid #dc3545 !important;">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-danger text-white rounded-circle p-2 me-3">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h4 class="m-0">Original Vendor</h4>
+                    </div>
+                    <h5 class="fw-bold">{{ target_vendor.name }}</h5>
+                    <p class="text-muted small mb-2"><i class="fas fa-tag me-1"></i> {{ target_vendor.category }}</p>
+                    <p class="fw-bold text-danger">₹{{ "{:,.0f}".format(target_vendor.price) }}</p>
+                    <hr>
+                    <p class="small text-muted">This vendor is currently unavailable. Please select one of the
+                        recommended replacements below.</p>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 rounded-4" style="background: #f8f9fa;">
+                <div class="card-body p-4">
+                    <h5 class="font-heading mb-3">Replacement Benefits</h5>
+                    <ul class="list-unstyled small text-muted">
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Verified match for {{
+                            target_vendor.category }}</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Similar price range
+                            (±30%)</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Instant booking
+                            availability</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> High customer
+                            satisfaction</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Replacement Suggestions -->
+        <div class="col-lg-8">
+            <h3 class="font-heading mb-4">Recommended Alternatives</h3>
+
+            {% if replacements %}
+            <div class="row g-4">
+                {% for vendor in replacements %}
+                <div class="col-12">
+                    <div class="card shadow-sm border-0 rounded-4 overflow-hidden replacement-card">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <div class="h-100" style="min-height: 200px;">
+                                    {% if vendor.image %}
+                                    <img src="{{ vendor.image }}" class="img-fluid h-100 w-100"
+                                        style="object-fit: cover;" alt="{{ vendor.name }}">
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body p-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h4 class="card-title">{{ vendor.name }}</h4>
+                                        <div class="text-gold">
+                                            <i class="fas fa-star"></i> {{ "%.1f"|format(vendor.average_rating) }}
+                                        </div>
+                                    </div>
+                                    <p class="text-muted small mb-3">{{ vendor.description[:120] }}...</p>
+
+                                    <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                                        <div>
+                                            <span class="text-muted small d-block">Price</span>
+                                            <span class="fw-bold h5 mb-0">₹{{ "{:,.0f}".format(vendor.price) }}</span>
+                                            {% set price_diff = vendor.price - target_vendor.price %}
+                                            {% if price_diff > 0 %}
+                                            <span class="badge bg-soft-danger text-danger ms-2">+₹{{
+                                                "{:,.0f}".format(price_diff) }}</span>
+                                            {% else %}
+                                            <span class="badge bg-soft-success text-success ms-2">-₹{{
+                                                "{:,.0f}".format(price_diff|abs) }}</span>
+                                            {% endif %}
+                                        </div>
+                                        <form action="{{ url_for('main.book_vendor', vendor_id=vendor.id) }}" method="POST">
+                                            <input type="hidden" name="booking_date"
+                                                value="{{ current_date or '2026-06-15' }}">
+                                            <button type="submit" class="btn btn-gold px-4 border-0"
+                                                style="background: var(--gold); color: white;">Book & Replace</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-5 bg-white rounded-4 shadow-sm">
+                <i class="fas fa-user-times fa-4x text-muted opacity-25 mb-4"></i>
+                <h4>No direct replacements found at this moment</h4>
+                <p class="text-muted">Please contact our support team for manual assistance.</p>
+                <a href="{{ url_for('main.view_vendors') }}" class="btn btn-outline-dark mt-3">Browse All Vendors</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .replacement-card {
+        transition: transform 0.3s ease;
+    }
+
+    .replacement-card:hover {
+        transform: scale(1.01);
+    }
+
+    .bg-soft-success {
+        background: #e8f5e9;
+    }
+
+    .bg-soft-danger {
+        background: #ffebee;
+    }
+</style>
+
+{% include 'shared/footer.html' %}

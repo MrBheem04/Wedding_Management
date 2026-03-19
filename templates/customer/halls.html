@@ -2,13 +2,72 @@
 <div class="container mt-5 mb-5">
     <div class="text-center mb-5">
         <h2 class="font-heading">Premium Function Halls</h2>
-        <p class="text-muted">Discover top-rated luxury venues for your spectacular event.</p>
+        {% if selected_state %}
+            <p class="text-muted">Discover top-rated luxury venues in <strong>{{ selected_state.name }}</strong>.</p>
+        {% else %}
+            <p class="text-muted">Discover top-rated luxury venues for your spectacular event.</p>
+        {% endif %}
     </div>
+
+    {% if selected_state and districts %}
+    <!-- District Selection Circles -->
+    <div class="district-selector-container mb-5">
+        <div class="d-flex overflow-auto pb-3 gap-4 px-3" style="scrollbar-width: thin; -ms-overflow-style: none;">
+            {% set colors = ['#FFD97D', '#FFB38E', '#CDE5F4', '#D4B2A7', '#FFD97D', '#FFB38E', '#CDE5F4', '#D4B2A7'] %}
+            {% for district in districts %}
+                <a href="{{ url_for('main.view_halls', location=district.name, state_id=selected_state.id) }}" class="text-decoration-none text-center district-item">
+                    <div class="district-circle mb-2 mx-auto" style="background-color: {{ colors[loop.index0 % colors|length] }};">
+                        <span class="district-initial">{{ district.name[0] | upper }}</span>
+                    </div>
+                    <div class="district-name text-dark small fw-medium">{{ district.name }}</div>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <style>
+        .district-selector-container {
+            user-select: none;
+        }
+        .district-item {
+            min-width: 100px;
+            transition: transform 0.2s ease;
+        }
+        .district-item:hover {
+            transform: translateY(-5px);
+        }
+        .district-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .district-initial {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: #444;
+            font-family: 'Outfit', sans-serif;
+        }
+        .district-name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 110px;
+            font-family: 'Outfit', sans-serif;
+        }
+    </style>
+    {% endif %}
 
     <!-- Search / Filter Card -->
     <div class="card shadow-sm border-0 rounded-4 mb-5" style="background: #f9f9f7;">
         <div class="card-body p-4">
-            <form action="{{ url_for('view_halls') }}" method="GET" class="row g-3 align-items-end">
+            <form action="{{ url_for('main.view_halls') }}" method="GET" class="row g-3 align-items-end">
+                {% if selected_state %}
+                <input type="hidden" name="state_id" value="{{ selected_state.id }}">
+                {% endif %}
                 <div class="col-md-4">
                     <label class="form-label text-muted small fw-bold text-uppercase">Location</label>
                     <div class="input-group">
@@ -33,7 +92,7 @@
                         style="background: var(--gold); color: white; padding: 10px;">Search</button>
                     {% if location_query or max_price or min_capacity %}
                     <div class="text-center mt-2">
-                        <a href="{{ url_for('view_halls') }}" class="small text-muted text-decoration-none">Clear
+                        <a href="{{ url_for('main.view_halls') }}" class="small text-muted text-decoration-none">Clear
                             filters</a>
                     </div>
                     {% endif %}
@@ -109,7 +168,7 @@
 
                 <div class="position-absolute bottom-0 start-0 w-100 p-4 text-center pb-4 pt-0"
                     style="background: white; z-index: 10;">
-                    <a href="{{ url_for('hall_details', hall_id=hall.id) }}" class="btn btn-select-package w-100">View
+                    <a href="{{ url_for('main.hall_details', hall_id=hall.id) }}" class="btn btn-select-package w-100">View
                         Details & Book</a>
                 </div>
             </div>
