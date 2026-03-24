@@ -16,6 +16,19 @@ class User(UserMixin, db.Model):
     bookings = db.relationship('Booking', backref='customer', lazy=True)
     events = db.relationship('Event', backref='customer', lazy=True)
     notifications = db.relationship('Notification', backref='user', lazy=True, order_by="desc(Notification.created_at)")
+    invitations = db.relationship('Invitation', backref='user', lazy=True)
+
+import uuid
+
+class Invitation(db.Model):
+    id = db.Column(db.String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    template_name = db.Column(db.String(50), nullable=False, default='template1')
+    couple_name = db.Column(db.String(200), nullable=False)
+    event_date = db.Column(db.String(50), nullable=False)
+    venue = db.Column(db.String(200), nullable=False)
+    stream_link = db.Column(db.String(500), nullable=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 class Notification(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -198,3 +211,10 @@ class VendorBooking(db.Model):
     booking_date = db.Column(db.String(50), nullable=False)
     status = db.Column(db.String(20), default='Confirmed')
     customer = db.relationship('User', backref='vendor_bookings', lazy=True)
+
+class Inspiration(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    category = db.Column(db.String(50), nullable=False) # 'Decoration', 'Mandap', 'Theme', 'Dress'
+    title = db.Column(db.String(200), nullable=False)
+    image_url = db.Column(db.String(500), nullable=False)
+

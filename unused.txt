@@ -1,0 +1,7 @@
+templates/admin/halls.html
+templates/customer/budget-planner.html
+templates/customer/location_districts.html
+templates/customer/my-bookings.html
+templates/customer/vendor-replacement.html
+templates/invitation/template1.html
+templates/invitation/template2.html

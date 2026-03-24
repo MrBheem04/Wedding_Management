@@ -23,8 +23,8 @@ with open(LOG_FILE, "w") as f:
 log("Loading modular app package...")
 
 try:
-    from app import create_app, db
-    from app.models import User, Hall, Catering, Decoration, State
+    from wedding_v2 import create_app, db
+    from wedding_v2.models import User, Hall, Catering, Decoration, State, District
     from werkzeug.security import generate_password_hash
     log("App package loaded OK.")
 except Exception as e:

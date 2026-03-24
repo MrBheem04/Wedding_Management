@@ -1,11 +1,13 @@
 from flask import Flask
 from flask_login import LoginManager
+from flask_mail import Mail, Message
 import os
 from .models import db, User, Notification
 from config import Config
 
 login_manager = LoginManager()
 login_manager.login_view = 'auth.login'
+mail = Mail()
 
 def create_app(config_class=Config):
     app = Flask(__name__, 
@@ -15,6 +17,7 @@ def create_app(config_class=Config):
 
     db.init_app(app)
     login_manager.init_app(app)
+    mail.init_app(app)
 
     # Ensure upload directories exist
     with app.app_context():
