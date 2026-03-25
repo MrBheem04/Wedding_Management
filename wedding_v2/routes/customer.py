@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, redirect, url_for, flash, request, session, jsonify
 from flask_login import login_required, current_user
 from wedding_v2.models import db, Hall, Booking, Catering, Decoration, Vendor, VendorBooking, Event, Payment, Notification, State, District, Mandal, Invitation
-from wedding_v2.utils import format_currency_short
+
 from datetime import datetime
 import json
 

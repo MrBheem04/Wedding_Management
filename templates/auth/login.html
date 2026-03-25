@@ -1,0 +1,112 @@
+{% include 'shared/navbar.html' %}
+
+<div class="container mt-5 mb-5 pb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card sidebar-card text-center p-4">
+                <div class="avatar-circle mx-auto mb-3" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                    <i class="fas fa-lock text-white"></i>
+                </div>
+                <h3 class="font-heading mb-4">Welcome Back</h3>
+                <p class="text-muted mb-4">Sign in to Smart Wedding to manage your events and bookings.</p>
+
+                <form id="loginForm" method="POST" action="{{ url_for('auth.login') }}" class="text-start">
+                    <!-- Hidden field to store the RSA public key passed from the backend -->
+                    <input type="hidden" id="publicKey" value="{{ public_key }}">
+
+                    <div class="mb-3">
+                        <label class="form-label text-muted fw-bold small">Email address</label>
+                        <input type="email" name="email" class="form-control" style="border-radius: 8px; padding: 12px;"
+                            required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label text-muted fw-bold small">Password</label>
+                        <div class="input-group">
+                            <input type="password" id="passwordInput" class="form-control"
+                                style="border-radius: 8px 0 0 8px; padding: 12px;" required>
+                            <button class="btn btn-outline-secondary" type="button" id="togglePassword"
+                                style="border-radius: 0 8px 8px 0; border-color: #ced4da;">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Hidden input to hold the encrypted password that will actually be submitted -->
+                    <input type="hidden" name="password" id="encryptedPassword">
+
+                    <div class="mb-4 d-flex justify-content-between align-items-center text-start">
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="remember" name="remember" checked>
+                            <label class="form-check-label text-muted small" for="remember">Remember me</label>
+                        </div>
+                        <a href="{{ url_for('auth.forgot_password') }}" class="text-decoration-none small fw-bold"
+                            style="color: var(--primary-color);">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn-book-now w-100 py-3 mb-3">Login Securely</button>
+                </form>
+                <div class="text-center mt-3 pt-3 border-top">
+                    <p class="text-muted mb-0">Don't have an account? <br><br><a href="{{ url_for('auth.register') }}"
+                            class="btn-sign-in w-100 d-inline-block" style="text-decoration: none;">Create an
+                            Account</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Include JSEncrypt Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsencrypt/3.3.2/jsencrypt.min.js"></script>
+<script>
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+        // Prevent default form submission
+        e.preventDefault();
+
+        // Get the plaintext password and the public key
+        const plaintextPassword = document.getElementById('passwordInput').value;
+        const publicKey = document.getElementById('publicKey').value;
+
+        // Ensure we have a valid public key before attempting encryption
+        if (publicKey && publicKey !== 'None' && publicKey !== 'undefined' && publicKey.trim() !== '') {
+            // Instantiate JSEncrypt and set the public key
+            const encryptor = new JSEncrypt();
+            encryptor.setPublicKey(publicKey);
+
+            // Encrypt the password
+            const encryptedPassword = encryptor.encrypt(plaintextPassword);
+
+            if (encryptedPassword) {
+                // Set the encrypted password to the hidden input
+                document.getElementById('encryptedPassword').value = encryptedPassword;
+
+                // Clear the plaintext password input for security before submittal (optional)
+                document.getElementById('passwordInput').removeAttribute('name');
+
+                // Submit the form
+                this.submit();
+            } else {
+                alert('Encryption failed. Please try again.');
+            }
+        } else {
+            // Fallback: If no public key is present, just submit the form normally
+            document.getElementById('encryptedPassword').value = plaintextPassword;
+            document.getElementById('passwordInput').removeAttribute('name');
+            this.submit();
+        }
+    });
+
+    // Toggle Password Visibility
+    document.getElementById('togglePassword').addEventListener('click', function (e) {
+        const passwordInput = document.getElementById('passwordInput');
+        const icon = this.querySelector('i');
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    });
+</script>
+
+{% include 'shared/footer.html' %}
