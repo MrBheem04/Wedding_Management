@@ -12,6 +12,15 @@ except ImportError:
     CRYPTO_AVAILABLE = False
 import random
 import time
+import threading
+
+def send_async_email(app, msg):
+    with app.app_context():
+        try:
+            from wedding_v2 import mail
+            mail.send(msg)
+        except Exception as e:
+            print(f"Async email error: {e}")
 
 auth_bp = Blueprint('auth', __name__)
 
@@ -79,7 +88,7 @@ def login():
                     msg = Message(subject="Smart Wedding Login Verification",
                                 recipients=[email],
                                 body=f"Your login verification code is: {otp}\n\nPlease enter this code to complete your login.")
-                    mail.send(msg)
+                    threading.Thread(target=send_async_email, args=(current_app._get_current_object(), msg)).start()
                     flash('A verification code has been sent to your email.', 'info')
                 except Exception as e:
                     error_msg = str(e)
@@ -180,7 +189,7 @@ def resend_otp():
             msg = Message(subject="Smart Wedding Login Verification (New Code)",
                         recipients=[user.email],
                         body=f"Your new login verification code is: {otp}\n\nThis code expires in 1 minute.")
-            mail.send(msg)
+            threading.Thread(target=send_async_email, args=(current_app._get_current_object(), msg)).start()
         except Exception as e:
             error_msg = str(e)
             print(f"Error resending email: {error_msg}")
@@ -243,7 +252,7 @@ def forgot_password():
                 msg = Message(subject="Smart Wedding Password Reset",
                               recipients=[email],
                               body=f"Your password reset OTP is: {otp}\n\nUse this code to reset your password.")
-                mail.send(msg)
+                threading.Thread(target=send_async_email, args=(current_app._get_current_object(), msg)).start()
                 flash('An OTP has been sent to your email address.', 'info')
             except Exception as e:
                 print(f"Error sending email: {e}")

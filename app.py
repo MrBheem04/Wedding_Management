@@ -1,6 +1,6 @@
 """
 Smart Wedding - Main Entry Point
-Run with: python run.py
+Run with: python app.py
 """
 import os
 import sys
