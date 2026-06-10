@@ -65,7 +65,7 @@ def view_halls():
 def hall_details(hall_id):
     from flask import session
     hall = Hall.query.get_or_404(hall_id)
-    caterings = Catering.query.all()
+    caterings = Catering.query.filter(~Catering.name.like('Custom Package%')).all()
     decorations = Decoration.query.all()
     # Read session-stored selections
     selected_catering = None
@@ -88,6 +88,12 @@ def hall_details(hall_id):
             
         catering_id = request.form.get('catering_id') or session.get('selected_catering_id')
         decoration_id = request.form.get('decoration_id') or session.get('selected_decoration_id')
+        
+        func_type = request.form.get('function_type')
+        if func_type == 'Other':
+            func_type = request.form.get('custom_function_type')
+        host_names = request.form.get('host_names')
+
         new_booking = Booking(
             user_id=current_user.id,
             hall_id=hall_id,
@@ -95,14 +101,16 @@ def hall_details(hall_id):
             status='Pending',
             catering_id=catering_id if catering_id else None,
             decoration_id=decoration_id if decoration_id else None,
+            function_type=func_type,
+            host_names=host_names
         )
         db.session.add(new_booking)
         db.session.commit()
         # Clear session selections after booking
         session.pop('selected_catering_id', None)
         session.pop('selected_decoration_id', None)
-        flash('Booking submitted successfully!', 'success')
-        return redirect(url_for('main.my_bookings'))
+        flash('Booking submitted successfully! Please complete your payment.', 'success')
+        return redirect(url_for('main.payment_page', booking_id=new_booking.id))
     reviews = [r for r in hall.reviews if r.status == 'Approved'] if hasattr(hall, 'reviews') else []
     return render_template('customer/hall-details.html', hall=hall,
                            caterings=caterings, decorations=decorations,
@@ -115,19 +123,50 @@ def hall_details(hall_id):
 # ---------------------------------------------------------------
 @main_bp.route('/catering')
 def generic_catering():
-    caterings = Catering.query.all()
+    caterings = Catering.query.filter(~Catering.name.like('Custom Package%')).all()
     hall_id = request.args.get('hall_id', '')
     return render_template('customer/catering.html', caterings=caterings, hall_id=hall_id)
+
+@main_bp.route('/catering/customizer')
+@login_required
+def catering_customizer():
+    hall_id = request.args.get('hall_id', '')
+    return render_template('customer/catering-customizer.html', hall_id=hall_id)
 
 @main_bp.route('/catering/select', methods=['POST'])
 @login_required
 def submit_catering_selection():
     from flask import session
-    catering_id = request.form.get('catering_id')
+    is_custom = request.form.get('is_custom') == 'true'
     hall_id = request.form.get('hall_id', '')
-    if catering_id:
-        session['selected_catering_id'] = int(catering_id)
-    flash('Catering package selected! Now complete your booking.', 'success')
+    
+    if is_custom:
+        custom_price = float(request.form.get('custom_price', 0))
+        custom_items = request.form.get('custom_items', '')
+        
+        # Check if items contain any non-veg indicators
+        menu_type = "veg"
+        non_veg_keywords = ["Chicken", "Mutton", "Fish", "Prawns", "Egg", "Prawn"]
+        if any(keyword in custom_items for keyword in non_veg_keywords):
+            menu_type = "non-veg"
+            
+        custom_pkg = Catering(
+            name=f"Custom Package (₹{custom_price:.0f}/plate)",
+            menu_type=menu_type,
+            price=custom_price,
+            description=f"Customized menu: {custom_items}",
+            features=custom_items.replace(', ', '\n')
+        )
+        db.session.add(custom_pkg)
+        db.session.commit()
+        session['selected_catering_id'] = custom_pkg.id
+        flash('Custom catering package created and selected!', 'success')
+    else:
+        catering_id = request.form.get('catering_id')
+        if catering_id:
+            session['selected_catering_id'] = int(catering_id)
+        flash('Catering package selected! Now complete your booking.', 'success')
+        
     if hall_id:
         return redirect(url_for('main.hall_details', hall_id=hall_id))
     return redirect(url_for('main.generic_catering'))
@@ -205,8 +244,8 @@ def my_bookings():
     bookings = Booking.query.filter_by(user_id=current_user.id).order_by(Booking.id.desc()).all()
     upcoming  = sum(1 for b in bookings if b.status not in ('Cancelled', 'Completed') and b.booking_date and str(b.booking_date) >= today_str)
     completed = sum(1 for b in bookings if b.status == 'Confirmed')
-    spent     = sum(float(b.hall.price) for b in bookings if b.status == 'Confirmed' and b.hall)
-    avg_price = sum(float(b.hall.price) for b in bookings if b.hall) / max(len(bookings), 1)
+    spent     = sum(float(b.hall.price) + (float(b.catering.price) * 200 if b.catering else 0) + (float(b.decoration.price) if b.decoration else 0) for b in bookings if b.status == 'Confirmed' and b.hall)
+    avg_price = sum(float(b.hall.price) + (float(b.catering.price) * 200 if b.catering else 0) + (float(b.decoration.price) if b.decoration else 0) for b in bookings if b.hall) / max(len(bookings), 1)
     saved     = round(avg_price * 0.10 * completed)
     stats = {
         'upcoming':  upcoming,
@@ -352,7 +391,12 @@ def cancel_booking(booking_id):
 @login_required
 def payment_page(booking_id):
     booking = Booking.query.get_or_404(booking_id)
-    return render_template('customer/payment.html', booking=booking, total_amount=booking.hall.price)
+    total_amount = booking.hall.price
+    if booking.catering:
+        total_amount += booking.catering.price * 200
+    if booking.decoration:
+        total_amount += booking.decoration.price
+    return render_template('customer/payment.html', booking=booking, total_amount=total_amount)
 
 @main_bp.route('/booking/<int:booking_id>/process-payment', methods=['POST'])
 @login_required
@@ -460,3 +504,145 @@ def inspiration_gallery():
     return render_template('shared/inspiration.html', inspirations=inspirations)
 
 
+@main_bp.route('/about')
+def about():
+    return render_template('shared/about.html')
+
+@main_bp.route('/how-it-works')
+def how_it_works():
+    return render_template('shared/how_it_works.html')
+
+@main_bp.route('/pricing')
+def pricing():
+    return render_template('shared/pricing.html')
+
+@main_bp.route('/faq')
+def faq():
+    return render_template('shared/faq.html')
+
+@main_bp.route('/contact')
+def contact():
+    return render_template('shared/contact.html')
+
+@main_bp.route('/vendor-category/<string:category>')
+def vendor_category(category):
+    return render_template('shared/vendor_category.html', category=category.replace('-', ' ').title())
+
+@main_bp.route('/booking/<int:booking_id>/edit', methods=['GET', 'POST'])
+@login_required
+def edit_booking(booking_id):
+    from flask import session
+    booking = Booking.query.get_or_404(booking_id)
+    if booking.user_id != current_user.id:
+        flash('Unauthorized access.', 'danger')
+        return redirect(url_for('main.customer_dashboard'))
+
+    halls = Hall.query.all()
+    caterings = Catering.query.filter(~Catering.name.like('Custom Package%')).all()
+    if booking.catering and booking.catering.name.startswith("Custom Package"):
+        caterings = [booking.catering] + list(caterings)
+    decorations = Decoration.query.all()
+
+    # Calculate current booking total
+    current_total = booking.hall.price
+    if booking.catering:
+        current_total += booking.catering.price * 200
+    if booking.decoration:
+        current_total += booking.decoration.price
+
+    if request.method == 'POST':
+        new_hall_id = int(request.form.get('hall_id'))
+        new_booking_date = request.form.get('booking_date')
+        new_catering_id = request.form.get('catering_id')
+        new_decoration_id = request.form.get('decoration_id')
+        new_catering_id = int(new_catering_id) if new_catering_id else None
+        new_decoration_id = int(new_decoration_id) if new_decoration_id else None
+        function_type = request.form.get('function_type')
+        if function_type == 'Other':
+            function_type = request.form.get('custom_function_type')
+        host_names = request.form.get('host_names')
+
+        # Check date conflict
+        existing_booking = Booking.query.filter_by(hall_id=new_hall_id, booking_date=new_booking_date)\
+            .filter(Booking.id != booking_id)\
+            .filter(Booking.status.in_(['Pending', 'Confirmed'])).first()
+        if existing_booking:
+            flash(f'The selected hall is already booked on {new_booking_date}. Please choose another date.', 'danger')
+            return redirect(url_for('main.edit_booking', booking_id=booking_id))
+
+        # Calculate new total
+        new_hall = Hall.query.get(new_hall_id)
+        new_total = new_hall.price
+        if new_catering_id:
+            new_catering = Catering.query.get(new_catering_id)
+            new_total += new_catering.price * 200
+        if new_decoration_id:
+            new_decoration = Decoration.query.get(new_decoration_id)
+            new_total += new_decoration.price
+
+        if new_total > current_total:
+            # Store proposed changes in session
+            session['pending_edit_booking'] = {
+                'booking_id': booking_id,
+                'hall_id': new_hall_id,
+                'booking_date': new_booking_date,
+                'catering_id': new_catering_id,
+                'decoration_id': new_decoration_id,
+                'function_type': function_type,
+                'host_names': host_names,
+                'additional_charge': new_total - current_total
+            }
+            return redirect(url_for('main.edit_booking_payment', booking_id=booking_id))
+        else:
+            # Update booking directly
+            booking.hall_id = new_hall_id
+            booking.booking_date = new_booking_date
+            booking.catering_id = new_catering_id
+            booking.decoration_id = new_decoration_id
+            booking.function_type = function_type
+            booking.host_names = host_names
+            db.session.commit()
+
+            if new_total < current_total:
+                refund_amount = current_total - new_total
+                flash(f'Booking updated successfully! A refund of ₹{refund_amount:,.0f} will be credited to your account within 2 weeks.', 'success')
+            else:
+                flash('Booking updated successfully!', 'success')
+            return redirect(url_for('main.booking_details', booking_id=booking_id))
+
+    return render_template('customer/edit-booking.html', booking=booking, halls=halls, caterings=caterings, decorations=decorations, current_total=current_total)
+
+@main_bp.route('/booking/<int:booking_id>/edit-payment', methods=['GET', 'POST'])
+@login_required
+def edit_booking_payment(booking_id):
+    from flask import session
+    booking = Booking.query.get_or_404(booking_id)
+    if booking.user_id != current_user.id:
+        flash('Unauthorized access.', 'danger')
+        return redirect(url_for('main.customer_dashboard'))
+
+    pending_edit = session.get('pending_edit_booking')
+    if not pending_edit or pending_edit['booking_id'] != booking_id:
+        flash('No pending changes to pay for.', 'warning')
+        return redirect(url_for('main.booking_details', booking_id=booking_id))
+
+    additional_charge = pending_edit['additional_charge']
+
+    if request.method == 'POST':
+        # Apply edits
+        booking.hall_id = pending_edit['hall_id']
+        booking.booking_date = pending_edit['booking_date']
+        booking.catering_id = pending_edit['catering_id']
+        booking.decoration_id = pending_edit['decoration_id']
+        booking.function_type = pending_edit['function_type']
+        booking.host_names = pending_edit['host_names']
+        booking.status = 'Confirmed'
+        db.session.commit()
+
+        # Clear session
+        session.pop('pending_edit_booking', None)
+
+        flash(f'Payment of ₹{additional_charge:,.0f} successful! Booking changes confirmed.', 'success')
+        return redirect(url_for('main.booking_details', booking_id=booking_id))
+
+    return render_template('customer/edit-payment.html', booking=booking, additional_charge=additional_charge)

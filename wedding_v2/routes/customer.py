@@ -32,22 +32,16 @@ def view_halls():
     halls_data = [{'id': h.id, 'name': h.name, 'location': h.location, 'price': float(h.price), 'capacity': h.capacity, 'image': h.image} for h in halls]
     return render_template('customer/halls.html', halls=halls, halls_json=json.dumps(halls_data), google_api_key=current_app.config.get('GOOGLE_MAPS_API_KEY'))
 
+@customer_bp.route('/catering/customizer')
+@login_required
+def catering_customizer():
+    hall_id = request.args.get('hall_id', '')
+    return render_template('customer/catering-customizer.html', hall_id=hall_id)
+
 @customer_bp.route('/hall/<int:hall_id>', methods=['GET', 'POST'])
 @login_required
 def hall_details(hall_id):
-    from flask import current_app
-    if current_user.role != 'customer': return redirect(url_for('main.index'))
-    hall = Hall.query.get_or_404(hall_id)
-    caterings = Catering.query.all()
-    decorations = Decoration.query.all()
-    if request.method == 'POST':
-        booking_date = request.form.get('booking_date')
-        new_booking = Booking(user_id=current_user.id, hall_id=hall_id, booking_date=booking_date, status='Pending')
-        db.session.add(new_booking)
-        db.session.commit()
-        return redirect(url_for('customer.payment_page', booking_id=new_booking.id))
-    approved_reviews = [r for r in hall.reviews if r.status == 'Approved']
-    return render_template('customer/hall-details.html', hall=hall, caterings=caterings, decorations=decorations, reviews=approved_reviews, google_api_key=current_app.config.get('GOOGLE_MAPS_API_KEY'))
+    return redirect(url_for('main.hall_details', hall_id=hall_id))
 
 @customer_bp.route('/my-bookings')
 @login_required
@@ -58,8 +52,8 @@ def my_bookings():
     bookings = Booking.query.filter_by(user_id=current_user.id).order_by(Booking.id.desc()).all()
     upcoming  = sum(1 for b in bookings if b.status not in ('Cancelled', 'Completed') and b.booking_date and str(b.booking_date) >= today_str)
     completed = sum(1 for b in bookings if b.status == 'Confirmed')
-    spent     = sum(float(b.hall.price) for b in bookings if b.status == 'Confirmed' and b.hall)
-    avg_price = sum(float(b.hall.price) for b in bookings if b.hall) / max(len(bookings), 1)
+    spent     = sum(float(b.hall.price) + (float(b.catering.price) * 200 if b.catering else 0) + (float(b.decoration.price) if b.decoration else 0) for b in bookings if b.status == 'Confirmed' and b.hall)
+    avg_price = sum(float(b.hall.price) + (float(b.catering.price) * 200 if b.catering else 0) + (float(b.decoration.price) if b.decoration else 0) for b in bookings if b.hall) / max(len(bookings), 1)
     saved     = round(avg_price * 0.10 * completed)
     stats = {
         'upcoming':  upcoming,
@@ -73,7 +67,12 @@ def my_bookings():
 @login_required
 def payment_page(booking_id):
     booking = Booking.query.get_or_404(booking_id)
-    return render_template('customer/payment.html', booking=booking, total_amount=booking.hall.price)
+    total_amount = booking.hall.price
+    if booking.catering:
+        total_amount += booking.catering.price * 200
+    if booking.decoration:
+        total_amount += booking.decoration.price
+    return render_template('customer/payment.html', booking=booking, total_amount=total_amount)
 
 @customer_bp.route('/vendors')
 @login_required

@@ -25,6 +25,13 @@
                         </a>
                     </li>
                     <li>
+                        <a href="{{ url_for('customer.my_invitations') }}"
+                           onmouseover="this.style.color='#d4af37'; this.style.backgroundColor='#fdfdfd';"
+                           onmouseout="this.style.color=''; this.style.backgroundColor='';">
+                            <i class="far fa-envelope"></i> Digital Invitations
+                        </a>
+                    </li>
+                    <li>
                         <a href="{{ url_for('main.view_notifications') }}">
                             <i class="far fa-bell"></i> Notifications
                         </a>
@@ -114,7 +121,13 @@
                                 {{ booking.status }}
                             </div>
 
-                            <h3 class="booking-title">{{ current_user.name.split(' ')[0] }}'s Wedding</h3>
+                            <h3 class="booking-title">
+                                {% if booking.function_type %}
+                                    {{ booking.function_type }} {% if booking.host_names %}({{ booking.host_names }}){% endif %}
+                                {% else %}
+                                    {{ current_user.name.split(' ')[0] }}'s Wedding
+                                {% endif %}
+                            </h3>
                             <div class="booking-subtitle">{{ booking.hall.name }}</div>
 
                             <div class="booking-meta">
@@ -150,8 +163,9 @@
                                         class="btn btn-primary" style="background: var(--gold); border: none;"><i
                                             class="fas fa-credit-card me-2"></i> Pay Now</a>
                                     {% else %}
-                                    <a href="#" class="btn btn-invoice"><i class="fas fa-download me-2"></i> Invoice</a>
+                                    <a href="{{ url_for('main.booking_details', booking_id=booking.id) }}" class="btn btn-invoice"><i class="fas fa-download me-2"></i> Invoice</a>
                                     {% endif %}
+                                    <a href="{{ url_for('main.edit_booking', booking_id=booking.id) }}" class="btn btn-sm btn-outline-warning d-flex align-items-center justify-content-center px-3" style="border-radius: 6px; font-size: 0.85rem;"><i class="fas fa-edit me-1"></i> Edit</a>
                                     <a href="{{ url_for('main.booking_details', booking_id=booking.id) }}"
                                         class="btn btn-view-details">View Details &rarr;</a>
                                 </div>
@@ -182,7 +196,13 @@
                                 {{ booking.status }}
                             </div>
 
-                            <h3 class="booking-title">{{ current_user.name.split(' ')[0] }}'s Wedding</h3>
+                            <h3 class="booking-title">
+                                {% if booking.function_type %}
+                                    {{ booking.function_type }} {% if booking.host_names %}({{ booking.host_names }}){% endif %}
+                                {% else %}
+                                    {{ current_user.name.split(' ')[0] }}'s Wedding
+                                {% endif %}
+                            </h3>
                             <div class="booking-subtitle">{{ booking.hall.name }}</div>
 
                             <div class="booking-meta">
@@ -243,7 +263,12 @@
                                 {{ booking.status }}
                             </div>
 
-                            <h3 class="booking-title text-muted">{{ current_user.name.split(' ')[0] }}'s Wedding
+                            <h3 class="booking-title text-muted">
+                                {% if booking.function_type %}
+                                    {{ booking.function_type }} {% if booking.host_names %}({{ booking.host_names }}){% endif %}
+                                {% else %}
+                                    {{ current_user.name.split(' ')[0] }}'s Wedding
+                                {% endif %}
                             </h3>
                             <div class="booking-subtitle">{{ booking.hall.name }}</div>
 

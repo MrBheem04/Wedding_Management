@@ -20,7 +20,7 @@ def send_async_email(app, msg):
             from wedding_v2 import mail
             mail.send(msg)
         except Exception as e:
-            print(f"Async email error: {e}")
+            print(f"Async email error: {e}", flush=True)
 
 auth_bp = Blueprint('auth', __name__)
 
@@ -54,7 +54,7 @@ def login():
                 if decrypted is not None:
                     decrypted_password = decrypted.decode('utf-8')
         except Exception as e:
-            print(f"Decryption error or fallback: {e}")
+            print(f"Decryption error or fallback: {e}", flush=True)
 
         user = User.query.filter_by(email=email).first()
         
@@ -73,16 +73,16 @@ def login():
             session['login_remember'] = remember
             session['login_otp_time'] = time.time()
             
-            print(f">>> [2FA] Login OTP for {email}: {otp}")
+            print(f">>> [2FA] Login OTP for {email}: {otp}", flush=True)
             # Handle Email Sending
             if current_app.config.get('OTP_DEBUG_MODE'):
-                print(f">>> [DEBUG MODE] OTP for {email}: {otp} (HIDDEN in UI)")
+                print(f">>> [DEBUG MODE] OTP for {email}: {otp} (SHOWN in UI)", flush=True)
                 if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
                     return jsonify({
                         "status": "otp_required", 
-                        "message": "Debug Mode is ON. Please check your **TERMINAL/CONSOLE** for the 6-digit code."
+                        "message": f"Debug Mode is ON. Verification code is: {otp}"
                     })
-                flash('Debug Mode is ON. Check your terminal for the code.', 'info')
+                flash(f'Debug Mode is ON. Verification code is: {otp}', 'info')
             else:
                 try:
                     msg = Message(subject="Smart Wedding Login Verification",
@@ -92,7 +92,7 @@ def login():
                     flash('A verification code has been sent to your email.', 'info')
                 except Exception as e:
                     error_msg = str(e)
-                    print(f"Error sending email: {error_msg}")
+                    print(f"Error sending email: {error_msg}", flush=True)
                     if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
                         return jsonify({"status": "error", "message": f"Email delivery failed: {error_msg}. Please check your credentials in config.py."}), 500
                     flash(f'Email delivery failed: {error_msg}. Please check your mail settings.', 'warning')
@@ -175,14 +175,14 @@ def resend_otp():
     session['login_otp'] = otp
     session['login_otp_time'] = time.time()
     
-    print(f">>> [RESEND] New OTP for {user.email}: {otp}")
+    print(f">>> [RESEND] New OTP for {user.email}: {otp}", flush=True)
     
     # Handle Resend
     if current_app.config.get('OTP_DEBUG_MODE'):
-        print(f">>> [RESEND DEBUG] New OTP: {otp} (HIDDEN in UI)")
+        print(f">>> [RESEND DEBUG] New OTP: {otp} (SHOWN in UI)", flush=True)
         return jsonify({
             "status": "success", 
-            "message": "Debug Mode is ON. Check your terminal for the new code."
+            "message": f"Debug Mode is ON. New verification code is: {otp}"
         })
     else:
         try:
@@ -192,7 +192,7 @@ def resend_otp():
             threading.Thread(target=send_async_email, args=(current_app._get_current_object(), msg)).start()
         except Exception as e:
             error_msg = str(e)
-            print(f"Error resending email: {error_msg}")
+            print(f"Error resending email: {error_msg}", flush=True)
             return jsonify({"status": "error", "message": f"Email delivery failed: {error_msg}. Check your config.py credentials."}), 500
     
     return jsonify({"status": "success", "message": "A new code has been sent to your email."})
@@ -245,19 +245,22 @@ def forgot_password():
             otp = str(random.randint(100000, 999999))
             session['reset_otp'] = otp
             session['reset_email'] = email
-            print(f">>> [DEMO] Password Reset OTP for {email}: {otp}")
+            print(f">>> [DEMO] Password Reset OTP for {email}: {otp}", flush=True)
             
-            # Actual Email Sending
-            try:
-                msg = Message(subject="Smart Wedding Password Reset",
-                              recipients=[email],
-                              body=f"Your password reset OTP is: {otp}\n\nUse this code to reset your password.")
-                threading.Thread(target=send_async_email, args=(current_app._get_current_object(), msg)).start()
-                flash('An OTP has been sent to your email address.', 'info')
-            except Exception as e:
-                print(f"Error sending email: {e}")
-                flash('Email delivery failed. Please check your mail settings.', 'warning')
-                flash(f'DEMO CODE (DEBUG): {otp}', 'info')
+            if current_app.config.get('OTP_DEBUG_MODE'):
+                flash(f'Debug Mode is ON. Password Reset OTP is: {otp}', 'info')
+            else:
+                # Actual Email Sending
+                try:
+                    msg = Message(subject="Smart Wedding Password Reset",
+                                  recipients=[email],
+                                  body=f"Your password reset OTP is: {otp}\n\nUse this code to reset your password.")
+                    threading.Thread(target=send_async_email, args=(current_app._get_current_object(), msg)).start()
+                    flash('An OTP has been sent to your email address.', 'info')
+                except Exception as e:
+                    print(f"Error sending email: {e}", flush=True)
+                    flash('Email delivery failed. Please check your mail settings.', 'warning')
+                    flash(f'DEMO CODE (DEBUG): {otp}', 'info')
                 
             return redirect(url_for('auth.reset_verify'))
         else:

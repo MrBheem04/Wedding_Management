@@ -23,19 +23,19 @@
                     <li><a href="{{ url_for('main.view_halls') }}">Function Halls</a></li>
                     <li><a href="{{ url_for('main.generic_catering') }}">Catering Services</a></li>
                     <li><a href="{{ url_for('main.generic_decoration') }}">Decoration</a></li>
-                    <li><a href="#">Photography</a></li>
-                    <li><a href="#">Music & DJ</a></li>
+                    <li><a href="{{ url_for('main.vendor_category', category='photography') }}">Photography</a></li>
+                    <li><a href="{{ url_for('main.vendor_category', category='music-dj') }}">Music & DJ</a></li>
                 </ul>
             </div>
 
             <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
                 <h5 class="footer-heading">Quick Links</h5>
                 <ul class="footer-links">
-                    <li><a href="#">About Us</a></li>
-                    <li><a href="#">How It Works</a></li>
-                    <li><a href="#">Pricing</a></li>
-                    <li><a href="#">FAQs</a></li>
-                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="{{ url_for('main.about') }}">About Us</a></li>
+                    <li><a href="{{ url_for('main.how_it_works') }}">How It Works</a></li>
+                    <li><a href="{{ url_for('main.pricing') }}">Pricing</a></li>
+                    <li><a href="{{ url_for('main.faq') }}">FAQs</a></li>
+                    <li><a href="{{ url_for('main.contact') }}">Contact Us</a></li>
                 </ul>
             </div>
 

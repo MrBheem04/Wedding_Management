@@ -15,11 +15,22 @@
                 <div class="card-body">
                     <div class="row mb-3">
                         <div class="col-sm-4 fw-bold">Hall:</div>
-                        <div class="col-sm-8">{{ booking.hall.name }} (${{ booking.hall.price }})</div>
+                        <div class="col-sm-8">{{ booking.hall.name }} (₹{{ '{:,.0f}'.format(booking.hall.price) }})</div>
                     </div>
                     <div class="row mb-3">
                         <div class="col-sm-4 fw-bold">Booking Date:</div>
                         <div class="col-sm-8">{{ booking.formatted_date }}</div>
+                    </div>
+
+                    <hr>
+                    <h5 class="mb-3">Event Details</h5>
+                    <div class="row mb-2">
+                        <div class="col-sm-4 fw-bold">Type of Function:</div>
+                        <div class="col-sm-8">{{ booking.function_type or 'Not Specified' }}</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold">Host Names:</div>
+                        <div class="col-sm-8">{{ booking.host_names or 'Not Specified' }}</div>
                     </div>
 
                     <hr>
@@ -28,7 +39,12 @@
                         <div class="col-sm-4 fw-bold">Catering:</div>
                         <div class="col-sm-8">
                             {% if booking.catering %}
-                            {{ booking.catering.name }} (+${{ booking.catering.price }})
+                            <div>{{ booking.catering.name }} (+₹{{ '{:,.0f}'.format(booking.catering.price * 200) }} for est. 200 guests)</div>
+                            {% if booking.catering.name.startswith("Custom Package") and booking.catering.description %}
+                            <div class="small text-muted mt-1">
+                                <strong>Selected Items:</strong> {{ booking.catering.description.replace("Customized menu: ", "") }}
+                            </div>
+                            {% endif %}
                             {% else %}
                             None Selected
                             {% endif %}
@@ -38,7 +54,7 @@
                         <div class="col-sm-4 fw-bold">Decoration:</div>
                         <div class="col-sm-8">
                             {% if booking.decoration %}
-                            {{ booking.decoration.name }} (+${{ booking.decoration.price }})
+                            {{ booking.decoration.name }} (+₹{{ '{:,.0f}'.format(booking.decoration.price) }})
                             {% else %}
                             None Selected
                             {% endif %}
@@ -49,8 +65,7 @@
                     <div class="row">
                         <div class="col-sm-4 fw-bold fs-5">Total Amount:</div>
                         <div class="col-sm-8 fs-5 fw-bold text-success">
-                            ${{ booking.hall.price + (booking.catering.price if booking.catering else 0) +
-                            (booking.decoration.price if booking.decoration else 0) }}
+                            ₹{{ '{:,.0f}'.format(booking.hall.price + (booking.catering.price * 200 if booking.catering else 0) + (booking.decoration.price if booking.decoration else 0)) }}
                         </div>
                     </div>
                 </div>
@@ -63,6 +78,8 @@
                             class="fas fa-credit-card me-2"></i> Pay Now</a>
                     {% endif %}
                     {% if booking.status != 'Cancelled' %}
+                    <a href="{{ url_for('main.edit_booking', booking_id=booking.id) }}" class="btn btn-warning text-white" style="background: #e6c567; border: none;"><i
+                            class="fas fa-edit me-2"></i> Edit Booking</a>
                     <form action="{{ url_for('main.cancel_booking', booking_id=booking.id) }}" method="POST" class="m-0">
                         <button type="submit" class="btn btn-danger"
                             onclick="return confirm('Are you sure you want to cancel this booking?');">Cancel

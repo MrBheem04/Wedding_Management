@@ -21,4 +21,4 @@ class Config:
     RSA_PUBLIC_KEY = None
 
     # Debug / Dev settings
-    OTP_DEBUG_MODE = False # Now set to False to test real email!
+    OTP_DEBUG_MODE = False # Disabled so that actual emails are sent using Gmail SMTP credentials!

@@ -53,4 +53,14 @@ def create_app(config_class=Config):
             return dict(unread_notifications_count=unread_count)
         return dict(unread_notifications_count=0)
 
+    @app.errorhandler(404)
+    def page_not_found(e):
+        from flask import render_template
+        return render_template('shared/404.html'), 404
+
+    @app.errorhandler(500)
+    def internal_server_error(e):
+        from flask import render_template
+        return render_template('shared/500.html'), 500
+
     return app

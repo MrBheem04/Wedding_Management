@@ -11,13 +11,30 @@
                     <!-- Booking Summary -->
                     <div class="bg-light p-3 rounded mb-4">
                         <h5 class="font-heading mb-3">Booking Summary</h5>
+                        {% if booking.function_type or booking.host_names %}
+                        <div class="mb-3 p-2 border-bottom" style="background: rgba(212, 175, 55, 0.05); border-color: rgba(212, 175, 55, 0.15) !important; border-radius: 6px;">
+                            {% if booking.function_type %}
+                            <div class="small text-dark mb-1"><strong>Event:</strong> {{ booking.function_type }}</div>
+                            {% endif %}
+                            {% if booking.host_names %}
+                            <div class="small text-muted"><strong>Hosts:</strong> {{ booking.host_names }}</div>
+                            {% endif %}
+                        </div>
+                        {% endif %}
                         <div class="d-flex justify-content-between mb-2">
                             <span class="text-muted">Hall ({{ booking.hall.name }})</span>
                             <span class="fw-bold">₹{{ '{:,.0f}'.format(booking.hall.price) }}</span>
                         </div>
                         {% if booking.catering %}
                         <div class="d-flex justify-content-between mb-2">
-                            <span class="text-muted">Catering ({{ booking.catering.name }})</span>
+                            <div>
+                                <span class="text-muted">Catering ({{ booking.catering.name }})</span>
+                                {% if booking.catering.name.startswith("Custom Package") and booking.catering.description %}
+                                <div class="small text-muted" style="font-size: 0.8rem; margin-top: 2px;">
+                                    <strong>Items:</strong> {{ booking.catering.description.replace("Customized menu: ", "") }}
+                                </div>
+                                {% endif %}
+                            </div>
                             <span class="fw-bold">₹{{ '{:,.0f}'.format(booking.catering.price * 200) }} <small
                                     class="text-muted">(est. 200 guests)</small></span>
                         </div>

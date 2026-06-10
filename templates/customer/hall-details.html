@@ -367,7 +367,7 @@
                                         <div class="small text-muted">₹{{ '{:,.0f}'.format(selected_catering.price) }} /
                                             plate</div>
                                     </div>
-                                    <a href="{{ url_for('main.generic_catering') }}"
+                                    <a href="{{ url_for('main.generic_catering', hall_id=hall.id) }}"
                                         class="btn btn-sm text-gold fw-bold"
                                         style="background: var(--gold-light);">Change</a>
                                 </div>
@@ -394,7 +394,7 @@
                                         <div class="small text-muted">₹{{ '{:,.0f}'.format(selected_decoration.price) }}
                                         </div>
                                     </div>
-                                    <a href="{{ url_for('main.generic_decoration') }}"
+                                    <a href="{{ url_for('main.generic_decoration', hall_id=hall.id) }}"
                                         class="btn btn-sm text-gold fw-bold"
                                         style="background: var(--gold-light);">Change</a>
                                 </div>
@@ -410,9 +410,133 @@
                                 {% endif %}
                             </div>
 
+                            <button type="button" id="btnNextToStep3"
+                                class="btn btn-gold w-100 py-3 rounded-3 fw-bold fs-5 mt-2 shadow-sm text-white"
+                                style="background: var(--gold);">Next: Event Details</button>
+                        </div>
+
+                        <!-- Step 3: Event Details -->
+                        <div id="step3" style="display: none;">
+                            <button type="button" id="btnBackToStep2"
+                                class="btn btn-link text-muted p-0 mb-3 text-decoration-none">
+                                <i class="fas fa-arrow-left me-1"></i> Back to add-ons
+                            </button>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold text-dark mb-2">Type of Function</label>
+                                <select name="function_type" id="function_type" class="form-select form-select-lg bg-light border-0 mb-3 text-dark" style="padding: 12px 15px;" required>
+                                    <option value="" disabled selected>Select function type</option>
+                                    <option value="Wedding">Wedding</option>
+                                    <option value="Reception">Reception</option>
+                                    <option value="Engagement">Engagement</option>
+                                    <option value="Sangeet">Sangeet</option>
+                                    <option value="Haldi / Mehendi">Haldi / Mehendi</option>
+                                    <option value="Birthday Party">Birthday Party</option>
+                                    <option value="Corporate Event">Corporate Event</option>
+                                    <option value="Other">Other / Custom</option>
+                                </select>
+                                <input type="text" name="custom_function_type" id="custom_function_type" class="form-control bg-light border-0 mb-3 text-dark d-none" style="padding: 12px 15px;" placeholder="Specify other function type">
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold text-dark mb-2">Host Names (e.g. Groom & Bride, or Host Name)</label>
+                                <input type="text" name="host_names" id="host_names" class="form-control form-control-lg bg-light border-0 mb-3 text-dark" style="padding: 12px 15px;" placeholder="e.g. Rohan & Priya" required>
+                            </div>
+
+                            <button type="button" id="btnNextToStep4"
+                                class="btn btn-gold w-100 py-3 rounded-3 fw-bold fs-5 shadow-sm text-white"
+                                style="background: var(--gold);">Next: Review Details</button>
+                        </div>
+
+                        <!-- Step 4: Preview & Confirm (Edit Options Included) -->
+                        <div id="step4" style="display: none;">
+                            <button type="button" id="btnBackToStep3"
+                                class="btn btn-link text-muted p-0 mb-3 text-decoration-none">
+                                <i class="fas fa-arrow-left me-1"></i> Back to event details
+                            </button>
+
+                            <h5 class="fw-bold text-dark mb-3 pb-2 border-bottom">Review Your Booking</h5>
+
+                            <div class="d-flex flex-column gap-3 mb-4">
+                                <!-- Date Row -->
+                                <div class="p-3 bg-light rounded-3 d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <small class="text-muted d-block" style="font-size: 0.75rem;">Selected Date</small>
+                                        <span class="fw-bold text-dark" id="previewDateDisplay">-</span>
+                                    </div>
+                                    <button type="button" onclick="goToStep(1)" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 font-monospace" style="font-size: 0.75rem;">Edit</button>
+                                </div>
+
+                                <!-- Catering Row -->
+                                <div class="p-3 bg-light rounded-3 d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <small class="text-muted d-block" style="font-size: 0.75rem;">Catering Package</small>
+                                        <span class="fw-bold text-dark" style="font-size: 0.9rem;">
+                                            {% if selected_catering %}
+                                                {{ selected_catering.name }} (₹{{ '{:,.0f}'.format(selected_catering.price) }}/plate)
+                                            {% else %}
+                                                None Selected
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                    <button type="button" onclick="goToStep(2)" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 font-monospace" style="font-size: 0.75rem;">Edit</button>
+                                </div>
+
+                                <!-- Decoration Row -->
+                                <div class="p-3 bg-light rounded-3 d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <small class="text-muted d-block" style="font-size: 0.75rem;">Decoration Package</small>
+                                        <span class="fw-bold text-dark" style="font-size: 0.9rem;">
+                                            {% if selected_decoration %}
+                                                {{ selected_decoration.name }} (₹{{ '{:,.0f}'.format(selected_decoration.price) }})
+                                            {% else %}
+                                                None Selected
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                    <button type="button" onclick="goToStep(2)" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 font-monospace" style="font-size: 0.75rem;">Edit</button>
+                                </div>
+
+                                <!-- Function Details Row -->
+                                <div class="p-3 bg-light rounded-3 d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <small class="text-muted d-block" style="font-size: 0.75rem;">Event Type & Host Names</small>
+                                        <span class="fw-bold text-dark" id="previewFunctionDisplay" style="font-size: 0.9rem;">-</span>
+                                    </div>
+                                    <button type="button" onclick="goToStep(3)" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 font-monospace" style="font-size: 0.75rem;">Edit</button>
+                                </div>
+                            </div>
+
+                            <!-- Cost Summary -->
+                            <div class="p-3 rounded-4 mb-4" style="background: #fdfaf5; border: 1px solid #f0eae0;">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted small">Venue Rent</span>
+                                    <span class="fw-bold text-dark">₹{{ '{:,.0f}'.format(hall.price) }}</span>
+                                </div>
+                                {% if selected_catering %}
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted small">Catering (est. 200 guests)</span>
+                                    <span class="fw-bold text-dark">₹{{ '{:,.0f}'.format(selected_catering.price * 200) }}</span>
+                                </div>
+                                {% endif %}
+                                {% if selected_decoration %}
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted small">Decoration</span>
+                                    <span class="fw-bold text-dark">₹{{ '{:,.0f}'.format(selected_decoration.price) }}</span>
+                                </div>
+                                {% endif %}
+                                <hr class="my-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold text-dark">Total Estimated</span>
+                                    {% set total_est = hall.price + (selected_catering.price * 200 if selected_catering else 0) + (selected_decoration.price if selected_decoration else 0) %}
+                                    <span class="fs-4 fw-bold text-gold">₹{{ '{:,.0f}'.format(total_est) }}</span>
+                                </div>
+                            </div>
+
                             <button type="submit"
                                 class="btn btn-success w-100 py-3 rounded-3 fw-bold fs-5 mt-2 shadow-sm text-white border-0"
-                                style="background: #28a745;">Complete Booking</button>
+                                style="background: #28a745;">Confirm & Proceed to Payment</button>
+                        </div>
                     </form>
                 </div>
 
@@ -522,35 +646,106 @@
                 }
             });
 
+            // Navigation Helper
+            window.goToStep = function(step) {
+                const step1 = document.getElementById('step1');
+                const step2 = document.getElementById('step2');
+                const step3 = document.getElementById('step3');
+                const step4 = document.getElementById('step4');
+                
+                step1.style.display = step === 1 ? 'block' : 'none';
+                step2.style.display = step === 2 ? 'block' : 'none';
+                step3.style.display = step === 3 ? 'block' : 'none';
+                step4.style.display = step === 4 ? 'block' : 'none';
+            };
+
             // Handle Next Click
             btnNext.addEventListener('click', function () {
                 if (!dateInput.value) {
-                    // Trigger HTML5 validation UI
                     dateInput.reportValidity();
                     return;
                 }
                 sessionStorage.setItem('booking_date_{{ hall.id }}', dateInput.value);
 
-                // Format date for display (e.g., 2026-01-28 -> Jan 28, 2026)
                 const d = new Date(dateInput.value);
                 const options = { year: 'numeric', month: 'long', day: 'numeric' };
                 dateDisplay.textContent = d.toLocaleDateString('en-US', options);
 
-                // Switch Steps
-                step1.style.display = 'none';
-                step2.style.display = 'block';
+                goToStep(2);
             });
 
-            // If returned from picking addons, skip to step 2 automatically if date exists
-            {% if selected_catering or selected_decoration %}
-            if (dateInput.value) {
-                const d = new Date(dateInput.value);
-                const options = { year: 'numeric', month: 'long', day: 'numeric' };
-                dateDisplay.textContent = d.toLocaleDateString('en-US', options);
-                step1.style.display = 'none';
-                step2.style.display = 'block';
+            // Handle Back Click
+            btnBack.addEventListener('click', function () {
+                goToStep(1);
+            });
+
+            // Step 3 Event Listeners
+            const btnNextToStep3 = document.getElementById('btnNextToStep3');
+            const btnBackToStep2 = document.getElementById('btnBackToStep2');
+            
+            if (btnNextToStep3) {
+                btnNextToStep3.addEventListener('click', function() {
+                    goToStep(3);
+                });
             }
-            {% endif %}
+            if (btnBackToStep2) {
+                btnBackToStep2.addEventListener('click', function() {
+                    goToStep(2);
+                });
+            }
+
+            // Step 4 Event Listeners
+            const btnNextToStep4 = document.getElementById('btnNextToStep4');
+            const btnBackToStep3 = document.getElementById('btnBackToStep3');
+            const funcSelect = document.getElementById('function_type');
+            const customFuncInput = document.getElementById('custom_function_type');
+            const hostNamesInput = document.getElementById('host_names');
+
+            if (funcSelect) {
+                funcSelect.addEventListener('change', function () {
+                    if (this.value === 'Other') {
+                        customFuncInput.classList.remove('d-none');
+                        customFuncInput.required = true;
+                    } else {
+                        customFuncInput.classList.add('d-none');
+                        customFuncInput.required = false;
+                    }
+                });
+            }
+
+            if (btnNextToStep4) {
+                btnNextToStep4.addEventListener('click', function () {
+                    if (!funcSelect.value) {
+                        funcSelect.reportValidity();
+                        return;
+                    }
+                    if (funcSelect.value === 'Other' && !customFuncInput.value) {
+                        customFuncInput.reportValidity();
+                        return;
+                    }
+                    if (!hostNamesInput.value) {
+                        hostNamesInput.reportValidity();
+                        return;
+                    }
+
+                    // Format Date for Step 4
+                    const d = new Date(dateInput.value);
+                    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                    document.getElementById('previewDateDisplay').textContent = d.toLocaleDateString('en-US', options);
+
+                    // Format Function and Host Names for Step 4
+                    const functionVal = funcSelect.value === 'Other' ? customFuncInput.value : funcSelect.value;
+                    document.getElementById('previewFunctionDisplay').innerHTML = `<strong>${functionVal}</strong><br><span class="text-secondary">${hostNamesInput.value}</span>`;
+
+                    goToStep(4);
+                });
+            }
+
+            if (btnBackToStep3) {
+                btnBackToStep3.addEventListener('click', function() {
+                    goToStep(3);
+                });
+            }
 
             // Clear session storage on successful submit so it doesn't stick forever
             const bookingForm = document.getElementById('bookingForm');
@@ -559,12 +754,6 @@
                     sessionStorage.removeItem('booking_date_{{ hall.id }}');
                 });
             }
-
-            // Handle Back Click
-            btnBack.addEventListener('click', function () {
-                step2.style.display = 'none';
-                step1.style.display = 'block';
-            });
 
             // Simple Gallery Logic
             const heroImg = document.getElementById('heroGalleryImg');

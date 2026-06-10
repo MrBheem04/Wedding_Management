@@ -58,8 +58,7 @@
                                     {% set _ = approved_reviews.append(r) %}
                                     {% endif %}
                                     {% endfor %}
-                                    <button type="button" class="btn btn-sm btn-outline-gold rounded-pill" <button
-                                        type="button" class="btn btn-sm btn-outline-gold rounded-pill position-relative"
+                                    <button type="button" class="btn btn-sm btn-outline-gold rounded-pill position-relative"
                                         style="z-index: 10;" data-bs-toggle="modal"
                                         data-bs-target="#cateringReviewModal{{ catering.id }}"
                                         onclick="event.preventDefault(); event.stopPropagation();">
@@ -170,6 +169,26 @@
                 {% else %}
                 <div class="text-center py-5 text-muted">No catering packages available.</div>
                 {% endfor %}
+                <!-- Custom Package Card (Build Your Own) -->
+                <input type="radio" name="selected_catering" id="cat_radio_custom" value="custom"
+                    class="d-none" onchange="toggleCustomMenuSection(true)">
+                <label for="cat_radio_custom" class="w-100 catering-package-label" data-type="custom_all">
+                    <div class="card border-2 shadow-sm rounded-4 p-4 catering-package-card w-100"
+                        style="border: 2px dashed var(--gold, #d4af37) !important; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer;">
+                        
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <span class="badge mb-2 text-white" style="background: var(--gold, #d4af37); font-size: 0.75rem; font-weight: 600; padding: 6px 12px; border-radius: 50px;">Customizer</span>
+                                <h3 class="font-heading fw-bold mb-1" style="color: #997400;">Custom Menu Package</h3>
+                                <p class="text-muted small mb-0">Build your own menu on a separate page by selecting your favorite starters, main courses, desserts, and drinks.</p>
+                            </div>
+                            <div class="text-end">
+                                <h3 class="text-gold fw-bold mb-0">₹300+</h3>
+                                <span class="text-muted small">estimated per plate</span>
+                            </div>
+                        </div>
+                    </div>
+                </label>
 
             </div>
         </div>
@@ -184,6 +203,11 @@
                     <!-- Store the hall_id we came from, if any -->
                     <input type="hidden" name="hall_id" value="{{ hall_id }}">
                     <input type="hidden" name="catering_id" id="final_catering_id" value="">
+                    
+                    <!-- Hidden fields for custom package data -->
+                    <input type="hidden" name="is_custom" id="is_custom" value="false">
+                    <input type="hidden" name="custom_price" id="custom_price" value="0">
+                    <input type="hidden" name="custom_items" id="custom_items" value="">
 
                     <div class="mb-4">
                         <label class="form-label text-dark fw-bold small">Number of Guests</label>
@@ -228,8 +252,7 @@
         transform: translateY(-2px);
     }
 
-    input[type="radio"]:checked+.catering-package-card,
-    .catering-package-card:has(input[type="radio"]:checked) {
+    input[type="radio"]:checked + label.catering-package-label .catering-package-card {
         border: 2px solid var(--gold) !important;
         background-color: #fdfaf5 !important;
     }
@@ -265,12 +288,26 @@
         // Filter cards
         const labels = document.querySelectorAll('.catering-package-label');
         labels.forEach(label => {
-            if (label.getAttribute('data-type') === type) {
+            const labelType = label.getAttribute('data-type');
+            if (labelType === type || labelType === 'custom_all') {
                 label.style.display = 'block';
             } else {
                 label.style.display = 'none';
             }
         });
+
+        // Filter custom non-veg items
+        const nonVegItems = document.querySelectorAll('.non-veg-item');
+        nonVegItems.forEach(item => {
+            if (type === 'veg') {
+                item.style.setProperty('display', 'none', 'important');
+                const cb = item.querySelector('.custom-item-checkbox');
+                if (cb) cb.checked = false;
+            } else {
+                item.style.removeProperty('display');
+            }
+        });
+        calculateCustomPrice();
     }
 
     // Call on load to setup initial state
@@ -284,8 +321,16 @@
         calculateTotal();
     }
 
+    function toggleCustomMenuSection(isSelected) {
+        if (isSelected) {
+            const hallId = document.querySelector('input[name="hall_id"]').value;
+            window.location.href = "/catering/customizer?hall_id=" + hallId;
+        }
+    }
+
     function updateOrderSummary(name, price) {
         currentPricePerPlate = price;
+        toggleCustomMenuSection(false);
 
         // Update hidden input for backend form submission
         const selectedRadio = document.querySelector('input[name="selected_catering"]:checked');
@@ -302,14 +347,19 @@
         const btn = document.getElementById('btnSubmitPackage');
         btn.disabled = false;
         btn.style.background = 'var(--gold)';
+        btn.innerText = 'Select Package';
 
         calculateTotal();
     }
+
+    // Inline custom price calculation is removed since it's now handled on the dedicated customizer page.
 
     function calculateTotal() {
         if (currentPricePerPlate > 0) {
             const total = guestCount * currentPricePerPlate;
             document.getElementById('summaryTotal').innerText = '₹' + total.toLocaleString();
+        } else {
+            document.getElementById('summaryTotal').innerText = '₹0';
         }
     }
 </script>

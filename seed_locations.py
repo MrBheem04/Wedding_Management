@@ -1,5 +1,5 @@
-from app import create_app, db
-from app.models import State, District, Mandal, Hall
+from wedding_v2 import create_app, db
+from wedding_v2.models import State, District, Mandal, Hall
 app = create_app()
 
 # 2. Districts Data (Sample for all states/UTs)

@@ -92,6 +92,8 @@ class Booking(db.Model):
     status = db.Column(db.String(20), default='Pending') # Pending, Confirmed, Cancelled
     catering_id = db.Column(db.Integer, db.ForeignKey('catering.id'), nullable=True)
     decoration_id = db.Column(db.Integer, db.ForeignKey('decoration.id'), nullable=True)
+    function_type = db.Column(db.String(100), nullable=True)
+    host_names = db.Column(db.String(200), nullable=True)
 
     @property
     def formatted_date(self):

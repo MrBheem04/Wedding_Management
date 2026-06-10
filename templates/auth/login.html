@@ -35,6 +35,9 @@
 
                     <!-- OTP Verification Section (Hidden by default) -->
                     <div id="otpSection" style="display: none;" class="mb-4">
+                        <div id="otpDebugMsgContainer" class="alert alert-info small text-center mb-3" style="display: none; border-radius: 8px;">
+                            <i class="fas fa-info-circle me-1"></i> <span id="otpDebugMsg"></span>
+                        </div>
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <label class="form-label text-muted fw-bold small mb-0">6-Digit Code</label>
                             <span id="otpTimer" class="badge bg-light text-dark border"><i class="far fa-clock"></i> 02:00</span>
@@ -109,7 +112,12 @@
             if (data.status === 'success') {
                 startOtpTimer();
                 if (data.message && data.message.includes("Debug Mode")) {
-                    alert(data.message);
+                    const debugMsgSpan = document.getElementById('otpDebugMsg');
+                    const debugMsgContainer = document.getElementById('otpDebugMsgContainer');
+                    if (debugMsgSpan && debugMsgContainer) {
+                        debugMsgSpan.innerText = data.message;
+                        debugMsgContainer.style.display = 'block';
+                    }
                 }
             } else {
                 alert(data.message || 'Error resending OTP');
@@ -167,7 +175,14 @@
                     document.getElementById('passwordInput').readOnly = true;
                     document.querySelector('input[name="email"]').readOnly = true;
                     loginBtn.innerText = 'Verify OTP and Login';
-                    if (data.message) alert(data.message);
+                    if (data.message) {
+                        const debugMsgSpan = document.getElementById('otpDebugMsg');
+                        const debugMsgContainer = document.getElementById('otpDebugMsgContainer');
+                        if (debugMsgSpan && debugMsgContainer) {
+                            debugMsgSpan.innerText = data.message;
+                            debugMsgContainer.style.display = 'block';
+                        }
+                    }
                     startOtpTimer();
                 } else if (data.status === 'success') {
                     window.location.href = data.redirect || "{{ url_for('admin.dashboard') }}";
