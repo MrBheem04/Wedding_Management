@@ -14,11 +14,11 @@ class Config:
     MAIL_PORT = 587
     MAIL_USE_TLS = True
     MAIL_USERNAME = 'hellosmartwedding@gmail.com'  # <-- CHANGE THIS to your real Gmail
-    MAIL_PASSWORD = 'nkns xaia dvsx kkdr'
-    MAIL_DEFAULT_SENDER = 'hellosmartwedding@gmail.com' # <-- CHANGE THIS too
+    MAIL_PASSWORD = 'jgpj jnpg ekak zuej'
+    MAIL_DEFAULT_SENDER = 'hellosmartwedding@gmail.com'
 
     # RSA Key config (if needed in future)
     RSA_PUBLIC_KEY = None
 
     # Debug / Dev settings
-    OTP_DEBUG_MODE = False # Disabled so that actual emails are sent using Gmail SMTP credentials!
+    OTP_DEBUG_MODE = False # Set to False so real emails are sent to user inbox!

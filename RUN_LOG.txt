@@ -1,5 +1,8 @@
-=== RUN.PY STARTUP 2026-08-04 14:25:06.602390 ===
-[2026-08-04 14:25:06.602390] Loading modular app package...
-[2026-08-04 14:25:08.379208] App package loaded OK.
-[2026-08-04 14:25:08.644825] Database tables created.
-[2026-08-04 14:25:08.814592] Starting Flask on http://127.0.0.1:5001
+=== RUN.PY STARTUP 2026-08-04 15:21:03.146902 ===
+[2026-08-04 15:21:03.147898] Loading modular app package...
+[2026-08-04 15:21:03.335824] App package loaded OK.
+[2026-08-04 15:21:03.417732] Database tables created.
+[2026-08-04 15:21:03.470779] Starting Flask on http://127.0.0.1:5001
+[2026-08-04 15:21:03.727836] App package loaded OK.
+[2026-08-04 15:21:03.808025] Database tables created.
+[2026-08-04 15:21:03.864991] Starting Flask on http://127.0.0.1:5001

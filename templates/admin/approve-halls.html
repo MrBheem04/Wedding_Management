@@ -68,12 +68,12 @@
                             </td>
                             <td class="pe-4 py-3 text-end">
                                 <div class="d-flex gap-2 justify-content-end">
-                                    <a href="{{ url_for('approve_hall_action', hall_id=hall.id) }}"
+                                    <a href="{{ url_for('admin.approve_hall_action', hall_id=hall.id) }}"
                                         class="btn btn-success btn-sm px-3 shadow-sm rounded-pill fw-bold"
                                         style="background-color: #198754; border: none;">
                                         <i class="fas fa-check me-1"></i> Approve
                                     </a>
-                                    <a href="{{ url_for('reject_hall_action', hall_id=hall.id) }}"
+                                    <a href="{{ url_for('admin.reject_hall_action', hall_id=hall.id) }}"
                                         class="btn btn-outline-danger btn-sm px-3 shadow-sm rounded-pill fw-bold"
                                         onclick="return confirm('Are you sure you want to reject and delete this hall?');">
                                         <i class="fas fa-times me-1"></i> Reject
