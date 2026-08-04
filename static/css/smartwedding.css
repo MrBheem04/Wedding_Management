@@ -219,14 +219,14 @@ h6,
     background: var(--white);
     border-radius: 16px;
     padding: 30px 20px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(0, 0, 0, 0.04);
 }
 
 .avatar-circle {
     width: 80px;
     height: 80px;
-    background-color: var(--gold);
+    background: linear-gradient(135deg, var(--gold), #d6925b);
     color: white;
     font-size: 2rem;
     font-weight: bold;
@@ -235,6 +235,7 @@ h6,
     align-items: center;
     justify-content: center;
     margin: 0 auto 15px auto;
+    box-shadow: 0 6px 15px rgba(212, 175, 55, 0.25);
 }
 
 .sidebar-menu {
@@ -244,7 +245,7 @@ h6,
 }
 
 .sidebar-menu li {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
 .sidebar-menu a {
@@ -256,17 +257,27 @@ h6,
     text-decoration: none;
     border-radius: 10px;
     font-weight: 500;
-    transition: all 0.3s;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-left: 4px solid transparent;
 }
 
 .sidebar-menu a:hover,
 .sidebar-menu a.active {
     background-color: var(--gold-light);
-    color: var(--gold);
+    color: var(--gold) !important;
+    border-left-color: var(--gold);
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    font-weight: 600;
 }
 
 .sidebar-menu a i {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
+    transition: transform 0.2s ease;
+}
+
+.sidebar-menu a:hover i {
+    transform: scale(1.1);
 }
 
 /* Stats Cards */
@@ -275,8 +286,69 @@ h6,
     border-radius: 16px;
     padding: 25px;
     text-align: center;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.stat-card-premium {
+    background: var(--white);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.stat-card-premium:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(212, 175, 55, 0.1);
+    border-color: rgba(212, 175, 55, 0.3);
+}
+
+.stat-icon-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.bg-gold-light {
+    background-color: #fffbeb;
+    color: #d4af37;
+}
+
+.bg-success-light {
+    background-color: #ecfdf5;
+    color: #10b981;
+}
+
+.bg-info-light {
+    background-color: #eff6ff;
+    color: #3b82f6;
+}
+
+.bg-warning-light {
+    background-color: #fff7ed;
+    color: #f97316;
+}
+
+.stat-label-new {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-number-new {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-top: 2px;
 }
 
 .stat-number {
@@ -300,11 +372,18 @@ h6,
 .booking-card {
     background: var(--white);
     border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(0, 0, 0, 0.04);
     display: flex;
     overflow: hidden;
     margin-top: 25px;
+    transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.booking-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06);
+    border-color: rgba(212, 175, 55, 0.25);
 }
 
 .booking-image {
@@ -319,29 +398,32 @@ h6,
 }
 
 .booking-title {
-    font-size: 1.4rem;
+    font-size: 1.35rem;
     font-weight: 700;
     margin-bottom: 5px;
+    font-family: var(--font-heading);
+    color: #997400;
 }
 
 .booking-subtitle {
-    color: var(--text-muted);
-    font-size: 0.95rem;
-    margin-bottom: 15px;
+    color: var(--text-main);
+    font-weight: 500;
+    font-size: 1rem;
+    margin-bottom: 12px;
 }
 
 .booking-meta {
     display: flex;
     gap: 20px;
     color: var(--text-muted);
-    font-size: 0.9rem;
-    margin-bottom: 20px;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
 }
 
 .badge-tags {
     display: flex;
     gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
 .badge-tag {
@@ -349,8 +431,43 @@ h6,
     color: var(--text-main);
     padding: 6px 15px;
     border-radius: 20px;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     font-weight: 500;
+    border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.badge-tag i {
+    color: var(--gold) !important;
+}
+
+.booking-status-badge {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: capitalize;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.booking-status-badge.badge-pending {
+    background-color: #fffbeb;
+    color: #d97706;
+    border: 1px solid #fef3c7;
+}
+
+.booking-status-badge.badge-confirmed {
+    background-color: #ecfdf5;
+    color: #059669;
+    border: 1px solid #d1fae5;
+}
+
+.booking-status-badge.badge-cancelled {
+    background-color: #fef2f2;
+    color: #dc3545;
+    border: 1px solid #ffe1e1;
 }
 
 .badge-confirmed {
@@ -366,60 +483,111 @@ h6,
 }
 
 .total-amount-label {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     font-weight: 600;
-    color: var(--text-main);
+    color: var(--text-muted);
     margin-bottom: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .total-amount-value {
     font-size: 1.5rem;
     font-weight: 700;
-    color: var(--gold);
+    color: #806000;
 }
 
 .btn-invoice {
     background: var(--white);
-    border: 1px solid #ddd;
+    border: 1px solid rgba(0, 0, 0, 0.08);
     color: var(--text-main);
-    border-radius: 8px;
-    padding: 8px 20px;
+    border-radius: 30px;
+    padding: 6px 18px;
     font-weight: 500;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-invoice:hover {
+    background: #f8f9fa;
+    border-color: rgba(0, 0, 0, 0.15);
+    color: var(--text-main);
 }
 
 .btn-view-details {
     background-color: var(--gold);
     color: white;
-    border-radius: 8px;
-    padding: 8px 25px;
+    border-radius: 30px;
+    padding: 6px 20px;
     font-weight: 600;
+    font-size: 0.85rem;
     border: none;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-view-details:hover {
+    background-color: var(--gold-hover);
+    color: white;
+    box-shadow: 0 4px 10px rgba(212, 175, 55, 0.25);
+}
+
+.btn-edit-booking {
+    background: var(--white);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: #997400;
+    border-radius: 30px;
+    padding: 6px 18px;
+    font-weight: 500;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-edit-booking:hover {
+    background: var(--gold-light);
+    border-color: var(--gold);
+    color: var(--gold);
 }
 
 /* Navigation Pills */
 .custom-pills {
     display: flex;
-    gap: 10px;
-    background: var(--white);
-    padding: 5px;
+    gap: 8px;
+    background: #f3f1eb;
+    padding: 6px;
     border-radius: 30px;
     display: inline-flex;
-    margin-bottom: 10px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(212, 175, 55, 0.1);
 }
 
 .custom-pill {
-    padding: 8px 25px;
+    padding: 8px 24px;
     border-radius: 20px;
     color: var(--text-muted);
     text-decoration: none;
     font-weight: 500;
     font-size: 0.9rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.custom-pill:hover {
+    color: var(--gold);
 }
 
 .custom-pill.active {
     background-color: var(--white);
-    color: var(--text-main);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    color: var(--gold) !important;
+    box-shadow: 0 4px 10px rgba(212, 175, 55, 0.15);
+    font-weight: 600;
 }
 
 /* Decorations Page */
@@ -921,4 +1089,35 @@ footer {
 .btn-select-package:hover {
     background-color: var(--gold-hover);
     transform: translateY(-2px);
+}
+
+/* Inline status badges for tables */
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: capitalize;
+    gap: 6px;
+    border: 1px solid transparent;
+}
+
+.badge-status.badge-pending {
+    background-color: #fffbeb;
+    color: #d97706;
+    border-color: #fef3c7;
+}
+
+.badge-status.badge-confirmed {
+    background-color: #ecfdf5;
+    color: #059669;
+    border-color: #d1fae5;
+}
+
+.badge-status.badge-cancelled {
+    background-color: #fef2f2;
+    color: #dc3545;
+    border-color: #ffe1e1;
 }

@@ -65,7 +65,19 @@ def view_halls():
 def hall_details(hall_id):
     from flask import session
     hall = Hall.query.get_or_404(hall_id)
-    caterings = Catering.query.filter(~Catering.name.like('Custom Package%')).all()
+    
+    # Handle removal of catering or decoration selections from session
+    if request.args.get('remove_catering'):
+        session.pop('selected_catering_id', None)
+        session.pop('catering_guests', None)
+        session.pop('catering_hall_id', None)
+        return redirect(url_for('main.hall_details', hall_id=hall_id))
+    if request.args.get('remove_decoration'):
+        session.pop('selected_decoration_id', None)
+        session.pop('decoration_hall_id', None)
+        return redirect(url_for('main.hall_details', hall_id=hall_id))
+
+    caterings = Catering.query.filter(~Catering.name.like('Custom Package%')).order_by(Catering.price.asc()).all()
     decorations = Decoration.query.all()
     # Read session-stored selections
     selected_catering = None
@@ -123,7 +135,7 @@ def hall_details(hall_id):
 # ---------------------------------------------------------------
 @main_bp.route('/catering')
 def generic_catering():
-    caterings = Catering.query.filter(~Catering.name.like('Custom Package%')).all()
+    caterings = Catering.query.filter(~Catering.name.like('Custom Package%')).order_by(Catering.price.asc()).all()
     hall_id = request.args.get('hall_id', '')
     return render_template('customer/catering.html', caterings=caterings, hall_id=hall_id)
 
@@ -538,7 +550,7 @@ def edit_booking(booking_id):
         return redirect(url_for('main.customer_dashboard'))
 
     halls = Hall.query.all()
-    caterings = Catering.query.filter(~Catering.name.like('Custom Package%')).all()
+    caterings = Catering.query.filter(~Catering.name.like('Custom Package%')).order_by(Catering.price.asc()).all()
     if booking.catering and booking.catering.name.startswith("Custom Package"):
         caterings = [booking.catering] + list(caterings)
     decorations = Decoration.query.all()

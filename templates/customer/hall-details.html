@@ -367,9 +367,13 @@
                                         <div class="small text-muted">₹{{ '{:,.0f}'.format(selected_catering.price) }} /
                                             plate</div>
                                     </div>
-                                    <a href="{{ url_for('main.generic_catering', hall_id=hall.id) }}"
-                                        class="btn btn-sm text-gold fw-bold"
-                                        style="background: var(--gold-light);">Change</a>
+                                    <div class="d-flex gap-2">
+                                        <a href="{{ url_for('main.generic_catering', hall_id=hall.id) }}"
+                                            class="btn btn-sm text-gold fw-bold"
+                                            style="background: var(--gold-light);">Change</a>
+                                        <a href="{{ url_for('main.hall_details', hall_id=hall.id, remove_catering=1) }}"
+                                            class="btn btn-sm btn-outline-danger">Remove</a>
+                                    </div>
                                 </div>
                                 <!-- Hidden input to carry the selected catering ID into the final POST -->
                                 <input type="hidden" name="catering_id" value="{{ selected_catering.id }}">
@@ -394,9 +398,13 @@
                                         <div class="small text-muted">₹{{ '{:,.0f}'.format(selected_decoration.price) }}
                                         </div>
                                     </div>
-                                    <a href="{{ url_for('main.generic_decoration', hall_id=hall.id) }}"
-                                        class="btn btn-sm text-gold fw-bold"
-                                        style="background: var(--gold-light);">Change</a>
+                                    <div class="d-flex gap-2">
+                                        <a href="{{ url_for('main.generic_decoration', hall_id=hall.id) }}"
+                                            class="btn btn-sm text-gold fw-bold"
+                                            style="background: var(--gold-light);">Change</a>
+                                        <a href="{{ url_for('main.hall_details', hall_id=hall.id, remove_decoration=1) }}"
+                                            class="btn btn-sm btn-outline-danger">Remove</a>
+                                    </div>
                                 </div>
                                 <!-- Hidden input to carry the selected decoration ID into the final POST -->
                                 <input type="hidden" name="decoration_id" value="{{ selected_decoration.id }}">

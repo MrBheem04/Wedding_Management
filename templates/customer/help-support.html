@@ -14,7 +14,6 @@
 
                 <ul class="sidebar-menu text-start">
                     <li>
-                    <li>
                         <a href="{{ url_for('main.customer_dashboard') }}">
                             <i class="far fa-calendar-alt"></i> My Bookings
                         </a>
@@ -25,26 +24,22 @@
                         </a>
                     </li>
                     <li>
-                        <a href="{{ url_for('customer.my_invitations') }}"
-                           onmouseover="this.style.color='#d4af37'; this.style.backgroundColor='#fdfdfd';"
-                           onmouseout="this.style.color=''; this.style.backgroundColor='';">
+                        <a href="{{ url_for('customer.my_invitations') }}">
                             <i class="far fa-envelope"></i> Digital Invitations
                         </a>
                     </li>
                     <li>
-                        <a href="#">
+                        <a href="{{ url_for('main.view_notifications') }}">
                             <i class="far fa-bell"></i> Notifications
                         </a>
                     </li>
                     <li>
-                        <a href="#"
-                            onmouseover="this.style.color='#d4af37'; this.style.backgroundColor='#fdfdfd';"
-                            onmouseout="this.style.color=''; this.style.backgroundColor='';">
+                        <a href="{{ url_for('main.edit_profile') }}">
                             <i class="fas fa-cog"></i> Settings
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="active">
+                        <a href="{{ url_for('main.help_support') }}" class="active">
                             <i class="far fa-question-circle"></i> Help & Support
                         </a>
                     </li>
